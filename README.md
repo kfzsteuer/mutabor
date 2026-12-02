@@ -1,15 +1,15 @@
-# MUTABØR – Website (Testversion)
+# MUTABOR – Website (Testversion)
 
 **Live-Test:** https://kfzsteuer.github.io/mutabor/
 
 Alles steckt in **einer Datei: `index.html`** – in VS Code öffnen und bearbeiten:
 
-1. `<style>` oben – Design. Farben, Rundungen und Schatten in `:root` (Akzent `--ice` = Cyan aus dem Mutabør-Logo).
+1. `<style>` oben – Design. Farben, Rundungen und Schatten in `:root` (Akzent `--ice` = Cyan aus dem Mutabor-Logo).
 2. HTML in der Mitte – Seite & Texte (Hero, Über uns, Leistungen, Kontakt, Impressum, Datenschutz).
 3. Erstes `<script>` – **Inhalte**: `NEXT` (nächste Events), `ARCHIVE`, `RESIDENTS`.
 4. Zweites `<script>` – Logik (Parallax-Tiefe, Profile, Archiv, Formular), normalerweise nicht anfassen.
 
-Schrift (lokal in `fonts/`): **Syne** für alles – MUTABØR, Spruch, Überschriften, Labels und Fließtext. Slogan im Hero: „welcome to the afterlife.“
+Schrift (lokal in `fonts/`): **Syne** für alles – MUTABOR, Spruch, Überschriften, Labels und Fließtext. Slogan im Hero: „welcome to the afterlife.“
 
 Hintergrund-Video: 37-Sekunden-Zusammenschnitt aus Unreal (Halle) und Hive Sleepless Stage, ohne Ton – zwei Dateien: `video/mutabor-loop.mp4` (Desktop, 1280×720, ca. 12 MB) und `video/mutabor-loop-mobile.mp4` (Handy hochkant, 480×720, ca. 5 MB). Welche geladen wird, entscheidet das Script unten in `index.html` (Suche nach `mutabor-loop`). Standbild: `img/video-poster.webp`. Video hinter „Respect the floor“: `video/house.mp4` und `video/house-mobile.mp4` (Standbild `img/house-poster.webp`), lädt erst beim Hinscrollen.
 
