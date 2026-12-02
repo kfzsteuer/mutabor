@@ -786,7 +786,7 @@ window.RESIDENTS = [
   /* Tiefe: Parallax-Ebenen und Karten-Neigung */
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce) {
-    const stageImg = $('.stage-img'), mark = $('.stage-mark'), heroIn = $('#heroIn');
+    const stageImg = $('.stage-img'), mark = $('.stage-mark'), heroIn = $('#heroIn'), chip = $('#heroNext');
     const win = $('.window'), winImg = $('.window-img');
     let ticking = false;
     const frame = () => {
@@ -796,7 +796,9 @@ window.RESIDENTS = [
       mark.style.translate = `0 ${y * -0.18}px`;
       const p = Math.min(y / h, 1);
       heroIn.style.transform = `translate3d(0,${y * 0.35}px,0)`;
-      heroIn.style.opacity = String(1 - p * 1.2);
+      heroIn.style.opacity = String(Math.max(0, 1 - p * 1.6));
+      chip.style.opacity = String(Math.max(0, 1 - p * 3));
+      chip.style.pointerEvents = p > .3 ? 'none' : '';
       const r = win.getBoundingClientRect();
       if (r.bottom > 0 && r.top < h) winImg.style.transform = `translate3d(0,${(r.top - h / 2) * -0.15}px,0)`;
     };
