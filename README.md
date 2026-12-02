@@ -4,10 +4,12 @@
 
 Alles steckt in **einer Datei: `index.html`** – in VS Code öffnen und bearbeiten:
 
-1. `<style>` oben – Design. Farben und Abstände in `:root` (z. B. `--red`).
+1. `<style>` oben – Design. Farben, Rundungen und Schatten in `:root` (Akzent `--ice` = Cyan aus dem Mutabør-Logo).
 2. HTML in der Mitte – Seite & Texte (Hero, Über uns, Leistungen, Kontakt, Impressum, Datenschutz).
 3. Erstes `<script>` – **Inhalte**: `NEXT` (nächste Events), `ARTIST_RIDER`, `ARCHIVE`, `RESIDENTS`.
-4. Zweites `<script>` – Logik, normalerweise nicht anfassen.
+4. Zweites `<script>` – Logik (Parallax-Tiefe, Profile, Archiv, Formular), normalerweise nicht anfassen.
+
+Schrift: Manrope (lokal in `fonts/`). Slogan im Hero: „welcome to the afterlife.“
 
 Bilder: `img/` (Hintergründe) und `img/residents/` (Artists). Schriften: `fonts/`. Logo: `logo.png`.
 
