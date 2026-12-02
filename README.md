@@ -9,7 +9,9 @@ Alles steckt in **einer Datei: `index.html`** – in VS Code öffnen und bearbei
 3. Erstes `<script>` – **Inhalte**: `NEXT` (nächste Events), `ARTIST_RIDER`, `ARCHIVE`, `RESIDENTS`.
 4. Zweites `<script>` – Logik (Parallax-Tiefe, Profile, Archiv, Formular), normalerweise nicht anfassen.
 
-Schrift: Manrope (lokal in `fonts/`). Slogan im Hero: „welcome to the afterlife.“
+Schriften (lokal in `fonts/`): **Anybody** für Überschriften (extra weit, dünn) sowie Daten/Labels/Namen (schmal, fett) – Breite über `font-stretch` (50–150 %); **Manrope** für Fließtext. Slogan im Hero: „welcome to the afterlife.“
+
+Hintergrund-Video: `video/druckerei-loop.mp4` (Loop aus den Druckerei-Fotos, 0,6 MB). Zum Tauschen eine eigene MP4 dort ablegen und den Dateinamen in `index.html` bei `<video id="bgVideo">` ändern.
 
 Bilder: `img/` (Hintergründe) und `img/residents/` (Artists). Schriften: `fonts/`. Logo: `logo.png`.
 
