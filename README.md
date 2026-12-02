@@ -11,7 +11,7 @@ Alles steckt in **einer Datei: `index.html`** – in VS Code öffnen und bearbei
 
 Schrift (lokal in `fonts/`): **Syne** für alles – MUTABØR, Spruch, Überschriften, Labels und Fließtext. Slogan im Hero: „welcome to the afterlife.“
 
-Hintergrund-Video: 37-Sekunden-Zusammenschnitt aus Unreal (Halle) und Hive Sleepless Stage, ohne Ton – zwei Dateien: `video/mutabor-loop.mp4` (Desktop, 1280×720, ca. 12 MB) und `video/mutabor-loop-mobile.mp4` (Handy hochkant, 480×720, ca. 5 MB). Welche geladen wird, entscheidet das Script unten in `index.html` (Suche nach `mutabor-loop`). Standbild: `img/video-poster.webp`. Video hinter „Leave your hate at the door“: `video/house.mp4` und `video/house-mobile.mp4` (Standbild `img/house-poster.webp`), lädt erst beim Hinscrollen.
+Hintergrund-Video: 37-Sekunden-Zusammenschnitt aus Unreal (Halle) und Hive Sleepless Stage, ohne Ton – zwei Dateien: `video/mutabor-loop.mp4` (Desktop, 1280×720, ca. 12 MB) und `video/mutabor-loop-mobile.mp4` (Handy hochkant, 480×720, ca. 5 MB). Welche geladen wird, entscheidet das Script unten in `index.html` (Suche nach `mutabor-loop`). Standbild: `img/video-poster.webp`. Video hinter „Respect the floor“: `video/house.mp4` und `video/house-mobile.mp4` (Standbild `img/house-poster.webp`), lädt erst beim Hinscrollen.
 
 Bilder: `img/` (Hintergründe) und `img/residents/` (Artists). Schriften: `fonts/`. Logo: `logo.png`.
 
