@@ -35,14 +35,24 @@
   src: url(fonts/Manrope-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Anybody – variable Breite (50–150 %) und Stärke, für Überschriften, Daten und Labels */
+/* Saira – variable Breite (50–125 %) und Stärke: breit für MUTABØR & Spruch, schmal für Daten/Labels */
 @font-face {
-  font-family: 'Anybody';
+  font-family: 'Saira';
   font-style: normal;
   font-weight: 100 900;
-  font-stretch: 50% 150%;
+  font-stretch: 50% 125%;
   font-display: swap;
-  src: url(fonts/Anybody.woff2) format('woff2');
+  src: url(fonts/Saira-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Saira';
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+  src: url(fonts/Saira-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 
@@ -59,7 +69,7 @@
   --line:#ffffff12;    /* Haarlinien */
   --ice:#afd9d7;       /* Akzent aus dem Mutabør-Logo */
   --font:'Manrope',system-ui,-apple-system,sans-serif;          /* Fließtext */
-  --display:'Anybody','Manrope',system-ui,sans-serif;              /* Überschriften (weit) & Labels (schmal) */
+  --display:'Saira','Manrope',system-ui,sans-serif;              /* Überschriften (weit) & Labels (schmal) */
   --pad:clamp(20px,5vw,72px); --max:1240px; --nav:76px;
   --edge:max(var(--pad),calc((100vw - var(--max)) / 2 + var(--pad)));
   --r:22px;            /* Rundung der Blätter */
@@ -100,7 +110,7 @@ h1,h2,h3,p{margin:0}
 /* Navigation (Glas) */
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
 .nav.solid{background:#05060799;backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);border-color:var(--line)}
-.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-stretch:150%;font-size:15px;font-weight:600;letter-spacing:.06em;text-decoration:none}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--display);font-stretch:125%;font-size:15px;font-weight:700;letter-spacing:.06em;text-decoration:none}
 .brand .mark{color:var(--ice)}
 .links{display:flex;align-items:center;gap:clamp(18px,2.6vw,38px)}
 .links a{font-size:14px;font-weight:500;text-decoration:none;color:#e9eeedb3;transition:color .2s}
@@ -116,8 +126,9 @@ h1,h2,h3,p{margin:0}
 .hero{position:relative;min-height:100svh;display:flex;align-items:center}
 .hero-in{width:100%;max-width:var(--max);margin:0 auto;padding:var(--nav) var(--pad) 80px;will-change:transform,opacity}
 .kicker{font-family:var(--display);font-stretch:62%;font-size:17px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ice);margin-bottom:24px}
-.hero h1{font-family:var(--display);font-stretch:150%;font-size:clamp(34px,7.6vw,128px);font-weight:250;line-height:.98;letter-spacing:-.025em}
-.sub{margin-top:30px;font-size:clamp(17px,1.5vw,20px);color:#e9eeedcc;max-width:38ch}
+.hero h1{font-family:var(--display);font-stretch:125%;font-size:clamp(54px,11.4vw,196px);font-weight:800;line-height:.88;letter-spacing:.01em;margin-left:-.05em}
+.slogan{font-family:var(--display);font-stretch:125%;font-size:clamp(20px,2.7vw,44px);font-weight:300;letter-spacing:.015em;margin-top:22px}
+.sub{margin-top:18px;font-size:clamp(17px,1.5vw,20px);color:#e9eeedcc;max-width:38ch}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 .next-chip{position:absolute;left:var(--edge);bottom:calc(var(--r) + 34px);display:inline-flex;align-items:center;gap:14px;padding:12px 20px 12px 14px;border-radius:999px;background:#ffffff0d;border:1px solid #ffffff1f;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:14px;text-decoration:none;box-shadow:var(--shadow-card);transition:transform .3s var(--ease),border-color .3s}
 .next-chip:hover{transform:translateY(-2px);border-color:#afd9d766}
@@ -139,7 +150,7 @@ h1,h2,h3,p{margin:0}
 .event::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,#afd9d74d,transparent 45%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .ev-date{font-family:var(--display);font-stretch:55%;font-size:clamp(84px,10vw,156px);font-weight:800;line-height:.82;letter-spacing:-.01em}
 .ev-date small{display:block;font-family:var(--font);font-stretch:100%;font-size:15px;font-weight:500;letter-spacing:0;color:var(--mute);margin-top:16px}
-.ev-title{font-family:var(--display);font-stretch:140%;font-size:clamp(22px,2.3vw,32px);font-weight:400;letter-spacing:-.02em;line-height:1.15}
+.ev-title{font-family:var(--display);font-stretch:120%;font-size:clamp(22px,2.3vw,32px);font-weight:400;letter-spacing:-.02em;line-height:1.15}
 .ev-place{color:var(--mute);margin-top:6px}
 .ev-meta{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 0;font-size:15px;color:#e9eeedcc}
 .ev-lu{margin-top:20px;font-size:17px;font-weight:500;line-height:1.7}
@@ -161,7 +172,7 @@ h1,h2,h3,p{margin:0}
 
 /* Über */
 .about{display:grid;grid-template-columns:1fr;gap:28px}
-.statement{font-family:var(--display);font-stretch:135%;font-size:clamp(24px,3vw,44px);font-weight:300;line-height:1.18;letter-spacing:-.025em;max-width:26ch}
+.statement{font-family:var(--display);font-stretch:118%;font-size:clamp(24px,3vw,44px);font-weight:300;line-height:1.18;letter-spacing:-.025em;max-width:26ch}
 .statement.small{font-size:clamp(26px,2.8vw,40px);margin-top:20px}
 .services{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,48px)}
 .services li{display:grid;gap:6px;padding-top:18px;border-top:1px solid #ffffff1f}
@@ -186,7 +197,7 @@ h1,h2,h3,p{margin:0}
 .window-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.5)}
 .window::after{content:"";position:absolute;inset:0;background:radial-gradient(100% 70% at 50% 50%,transparent,#050607d9)}
 .window-in{position:relative;z-index:1;width:100%;text-align:center}
-.window h2{font-family:var(--display);font-stretch:150%;font-size:clamp(22px,4.9vw,84px);font-weight:250;line-height:1.02;letter-spacing:-.03em}
+.window h2{font-family:var(--display);font-stretch:125%;font-size:clamp(22px,4.9vw,84px);font-weight:250;line-height:1.02;letter-spacing:-.03em}
 .window h2 span{color:var(--ice)}
 .window .rules{margin-top:30px;color:#e9eeedb3;font-size:15px;letter-spacing:.02em}
 
@@ -267,7 +278,7 @@ h1,h2,h3,p{margin:0}
 /* Rechtliches */
 .legal{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto}
 .legal-in{max-width:720px;margin:0 auto;padding:90px var(--pad) 80px;position:relative}
-.legal h2{font-family:var(--display);font-stretch:150%;font-size:clamp(30px,4.4vw,54px);font-weight:300;letter-spacing:-.03em;margin-bottom:28px}
+.legal h2{font-family:var(--display);font-stretch:125%;font-size:clamp(30px,4.4vw,54px);font-weight:300;letter-spacing:-.03em;margin-bottom:28px}
 .legal h3{font-family:var(--display);font-stretch:62%;font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:26px 0 8px}
 .legal p{color:#e9eeedcc;font-size:15px}
 .legal .x{position:fixed}
@@ -304,8 +315,9 @@ h1,h2,h3,p{margin:0}
   .next-chip i{display:none}
 }
 @media (max-width:520px){
-  .hero h1{font-stretch:112%;font-size:13.2vw;font-weight:300;line-height:1}
-  .window h2{font-stretch:110%;font-size:9.4vw}
+  .hero h1{font-stretch:112%;font-size:15.5vw}
+  .slogan{font-stretch:110%;font-size:6vw}
+  .window h2{font-stretch:105%;font-size:9.4vw}
   .form{grid-template-columns:1fr}
   .spec>div{grid-template-columns:1fr;gap:2px}
   .row{grid-template-columns:1fr 24px;gap:4px 12px;padding:16px 0;margin:0}
@@ -354,9 +366,10 @@ h1,h2,h3,p{margin:0}
 <!-- HERO (Ebene 1) -->
 <section class="hero" id="top">
   <div class="hero-in" id="heroIn">
-    <p class="kicker">Mutabør · Erfurt</p>
-    <h1>welcome to<br>the afterlife.</h1>
-    <p class="sub">Techno-Gruppe aus Erfurt. Events, Booking und Stage-Produktion seit 2020.</p>
+    <p class="kicker">Techno-Gruppe · Erfurt</p>
+    <h1>MUTABØR</h1>
+    <p class="slogan">welcome to the afterlife.</p>
+    <p class="sub">Events, Booking und Stage-Produktion seit 2020.</p>
     <div class="actions">
       <a class="btn" href="#kontakt">Anfrage</a>
       <a class="btn ghost" href="#next">Nächstes Event</a>
