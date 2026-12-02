@@ -104,8 +104,6 @@ h1,h2,h3,p{margin:0}
 .stage{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#000}
 .stage-img{position:absolute;inset:-6% 0 -6% 0;width:100%;height:112%;object-fit:cover;filter:grayscale(.55) brightness(.55) contrast(1.1);will-change:transform}
 .stage::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 40%,transparent 30%,#050607 85%),linear-gradient(180deg,#05060766,transparent 30%,#050607aa)}
-.stage-mark{position:absolute;right:-8vw;top:50%;width:min(70vw,880px);height:min(70vw,880px);margin-top:calc(min(70vw,880px) / -2);color:var(--ice);opacity:.07;will-change:transform;animation:spin 120s linear infinite}
-@keyframes spin{to{rotate:360deg}}
 
 /* Navigation (Glas) */
 .nav{position:fixed;inset:0 0 auto;z-index:50;height:var(--nav);display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
@@ -310,8 +308,7 @@ h1,h2,h3,p{margin:0}
   .modal-in{grid-template-columns:1fr;max-height:100svh;height:100svh;overflow-y:auto;border-radius:0}
   .p-img{height:44vh}
   .p-body{overflow:visible}
-  .stage-mark{right:-40vw;width:120vw;height:120vw;margin-top:-60vw}
-  .next-chip{left:var(--pad);right:auto;bottom:calc(var(--r) + 20px);white-space:nowrap}
+    .next-chip{left:var(--pad);right:auto;bottom:calc(var(--r) + 20px);white-space:nowrap}
   .next-chip i{display:none}
 }
 @media (max-width:520px){
@@ -349,7 +346,6 @@ h1,h2,h3,p{margin:0}
   <video class="stage-img" id="bgVideo" autoplay muted loop playsinline preload="auto" poster="img/hero-druckerei.webp">
     <source src="video/druckerei-loop.mp4" type="video/mp4">
   </video>
-  <span class="stage-mark mark"></span>
 </div>
 
 <header class="nav" id="nav">
@@ -821,14 +817,13 @@ window.RESIDENTS = [
   if (vid && (reduce || saveData)) { vid.removeAttribute('autoplay'); vid.pause(); vid.preload = 'none'; }
   else if (vid) { vid.play().catch(() => {}); }
   if (!reduce) {
-    const stageImg = $('.stage-img'), mark = $('.stage-mark'), heroIn = $('#heroIn'), chip = $('#heroNext');
+    const stageImg = $('.stage-img'), heroIn = $('#heroIn'), chip = $('#heroNext');
     const win = $('.window'), winImg = $('.window-img');
     let ticking = false;
     const frame = () => {
       ticking = false;
       const y = scrollY, h = innerHeight;
       stageImg.style.transform = `translate3d(0,${y * -0.08}px,0) scale(${1 + Math.min(y / h, 1.5) * 0.06})`;
-      mark.style.translate = `0 ${y * -0.18}px`;
       const p = Math.min(y / h, 1);
       heroIn.style.transform = `translate3d(0,${y * 0.35}px,0)`;
       heroIn.style.opacity = String(Math.max(0, 1 - p * 1.6));

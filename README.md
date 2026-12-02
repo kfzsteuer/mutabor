@@ -11,7 +11,7 @@ Alles steckt in **einer Datei: `index.html`** – in VS Code öffnen und bearbei
 
 Schriften (lokal in `fonts/`): **Saira** für MUTABØR, Spruch, Überschriften (breit) sowie Daten/Labels/Namen (schmal) – Breite über `font-stretch` (50–125 %); **Manrope** für Fließtext. Slogan im Hero: „welcome to the afterlife.“
 
-Hintergrund-Video: `video/druckerei-loop.mp4` (Loop aus den Druckerei-Fotos mit dezentem Verzerr-Look, 0,6 MB). Zum Tauschen eine eigene MP4 dort ablegen und den Dateinamen in `index.html` bei `<video id="bgVideo">` ändern.
+Hintergrund-Video: `video/druckerei-loop.mp4` (Loop aus den Druckerei-Fotos, 0,6 MB). Zum Tauschen eine eigene MP4 dort ablegen und den Dateinamen in `index.html` bei `<video id="bgVideo">` ändern.
 
 Bilder: `img/` (Hintergründe) und `img/residents/` (Artists). Schriften: `fonts/`. Logo: `logo.png`.
 
