@@ -135,18 +135,10 @@ h1,h2,h3,p{margin:0}
 .ev-lu i{font-style:normal;color:var(--mute);font-weight:400}
 .ev-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .empty{margin-top:28px;font-size:22px;font-weight:300}
-.rider{margin-top:28px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.rider summary{list-style:none;cursor:pointer;padding:20px 0;font-size:16px;font-weight:500;display:flex;justify-content:space-between;align-items:center;color:#e9eeedcc}
-.rider summary::-webkit-details-marker{display:none}
-.rider summary::after{content:"+";font-size:22px;font-weight:300;color:var(--mute);transition:transform .3s var(--ease)}
-.rider[open] summary::after{transform:rotate(45deg)}
-.rider-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);padding-bottom:28px;font-size:14px}
-.rider-in h3{font-family:var(--display);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .spec{margin:0}
 .spec>div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--line)}
 .spec dt{color:var(--mute)}
 .spec dd{margin:0}
-.rider-note{grid-column:1/-1;color:var(--mute)}
 
 /* Über */
 .about{display:grid;grid-template-columns:1fr;gap:28px}
@@ -172,7 +164,8 @@ h1,h2,h3,p{margin:0}
 /* Fenster: Bild mit Parallax zwischen den Blättern */
 .window{position:relative;z-index:1;min-height:90svh;display:flex;align-items:center;overflow:hidden;padding:140px 0}
 .window-img{position:absolute;inset:-15% 0;will-change:transform}
-.window-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) brightness(.5)}
+.window-img img,.window-img video{width:100%;height:100%;object-fit:cover;filter:grayscale(.4) brightness(.62) contrast(1.05)}
+.window h2{text-wrap:balance}
 .window::after{content:"";position:absolute;inset:0;background:radial-gradient(100% 70% at 50% 50%,transparent,#050607d9)}
 .window-in{position:relative;z-index:1;width:100%;text-align:center}
 .window h2{font-family:var(--display);font-size:clamp(22px,4.9vw,84px);font-weight:250;line-height:1.02;letter-spacing:-.03em}
@@ -313,8 +306,7 @@ h1,h2,h3,p{margin:0}
   .links a{font-size:22px;font-weight:300;padding:12px 0;border-bottom:1px solid var(--line)}
   .links a.cta{border:0;border-radius:0;padding:12px 0;color:var(--ice)}
   .burger{display:block}
-  .event,.contact,.rider-in,.detail{grid-template-columns:1fr}
-  .services{grid-template-columns:1fr;gap:4px}
+  .event,.contact,  .services{grid-template-columns:1fr;gap:4px}
   .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
   .modal{padding:0}
   .modal-in{grid-template-columns:1fr;max-height:100svh;height:100svh;overflow-y:auto;border-radius:0}
@@ -346,7 +338,6 @@ html{overflow-x:clip}
 @media (max-width:420px){.card h3{font-size:14px}}
 .brand-sub{font-weight:500;letter-spacing:.14em;font-size:.68em;text-transform:uppercase;color:var(--mute);padding-left:12px;margin-left:2px;border-left:1px solid #ffffff26;line-height:1.4}
 @media (max-width:360px){.brand-sub{display:none}}
-.window-img img{object-position:76% 36%;filter:grayscale(.5) brightness(.72) contrast(1.05)}
 .window::after{background:radial-gradient(120% 85% at 50% 55%,#05060733,#050607cc)}
 </style>
 </head>
@@ -404,10 +395,6 @@ html{overflow-x:clip}
     <div class="wrap">
       <p class="label">Next event</p>
       <div id="nextEvent"></div>
-      <details class="rider">
-        <summary>Artist rider</summary>
-        <div class="rider-in" id="rider"></div>
-      </details>
     </div>
   </section>
 
@@ -434,9 +421,11 @@ html{overflow-x:clip}
 
 <!-- FENSTER: Hintergrund scheint durch -->
 <section class="window" aria-label="House rules">
-  <div class="window-img"><img src="img/window-logo.webp" alt="" loading="lazy"></div>
+  <!-- Hintergrund-Video dieses Abschnitts: video/house.mp4 (Desktop) und video/house-mobile.mp4 (Handy).
+       Lädt erst, wenn man hinscrollt. -->
+  <div class="window-img"><video id="houseVideo" muted loop playsinline preload="none" poster="img/house-poster.webp"></video></div>
   <div class="wrap window-in">
-    <h2>No room for hate.<br><span>Only for bass.</span></h2>
+    <h2>Leave your hate at the door.<br><span>Bring your soul to the floor.</span></h2>
     <p class="rules">No discrimination · Respect boundaries · 18+ with valid ID · Look out for each other</p>
   </div>
 </section>
@@ -561,26 +550,6 @@ window.NEXT = [
     notes: ["Kalif Storch’s awareness concept applies – talk to the team if anything feels wrong."]
   }
 ];
-
-/* ==== ARTIST-RIDER (Vorlage – vom Team bestätigen) ==== */
-window.ARTIST_RIDER = {
-  tech: [
-    ["Players", "3–4 × Pioneer CDJ-3000 (linked)"],
-    ["Mixer", "Pioneer DJM-V10 or DJM-A9 / DJM-900NXS2"],
-    ["Vinyl", "2 × Technics SL-1210 MK2+ for vinyl sets (S2TF, MMXIXDJ, BODI)"],
-    ["Monitoring", "2 × active booth monitors, separately adjustable"],
-    ["Live act", "TRITØNUS: DI for violin + laptop space, 2 × power sockets at the booth"],
-    ["Booth", "stable, decoupled DJ surface, booth light"]
-  ],
-  hospitality: [
-    ["Guest list", "+1 per artist, headliners by arrangement"],
-    ["Drinks", "Water + drink tokens for artists & crew"],
-    ["Travel", "Travel costs or transfer as agreed"],
-    ["Accommodation", "for longer journeys, by arrangement"],
-    ["Slot", "Set times and changeovers fixed at least 7 days ahead"],
-    ["Content", "Logo + press photos delivered after confirmation"]
-  ]
-};
 
 /* ==== ARCHIV ====
    cat: festival | warehouse | klubnacht | heizhaus | auswaerts  ·  host:false = nur Artists im Line-up
@@ -727,9 +696,6 @@ window.RESIDENTS = [
       </div>
     </div>` : `<p class="empty">New dates coming soon.</p>`;
 
-  const R = window.ARTIST_RIDER;
-  const rows = l => `<dl class="spec">${l.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
-  $('#rider').innerHTML = `<div><h3>Tech</h3>${rows(R.tech)}</div><div><h3>Hospitality</h3>${rows(R.hospitality)}</div><p class="rider-note">Standard for all Mutabør artists. The binding rider comes with the booking confirmation.</p>`;
 
   /* Artists */
   const roster = $('#roster');
@@ -873,6 +839,16 @@ window.RESIDENTS = [
     vid.src = matchMedia('(max-aspect-ratio: 4/5)').matches ? 'video/mutabor-loop-mobile.mp4' : 'video/mutabor-loop.mp4';
     vid.preload = 'auto';
     vid.play().catch(() => {});
+  }
+  /* Video im Abschnitt „House rules“: erst laden, wenn es ins Bild kommt, sonst pausieren */
+  const hv = $('#houseVideo');
+  if (hv && !reduce && !saveData && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (!hv.src) { hv.src = matchMedia('(max-aspect-ratio: 4/5)').matches ? 'video/house-mobile.mp4' : 'video/house.mp4'; hv.preload = 'auto'; }
+        hv.play().catch(() => {});
+      } else hv.pause();
+    }, { rootMargin: '200px 0px' }).observe(hv);
   }
   if (!reduce) {
     const stageImg = $('.stage-img'), heroIn = $('#heroIn'), chip = $('#heroNext');
