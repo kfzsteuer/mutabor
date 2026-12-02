@@ -339,6 +339,14 @@ html{overflow-x:clip}
 .brand-sub{font-weight:500;letter-spacing:.14em;font-size:.68em;text-transform:uppercase;color:var(--mute);padding-left:12px;margin-left:2px;border-left:1px solid #ffffff26;line-height:1.4}
 @media (max-width:360px){.brand-sub{display:none}}
 .window::after{background:radial-gradient(120% 85% at 50% 55%,#05060733,#050607cc)}
+.row.over{display:none}
+.more{display:flex;flex-direction:column;align-items:center;gap:10px;margin:30px auto 0;background:none;border:0;cursor:pointer;color:#e9eeedb3;font:600 12px/1 var(--font);letter-spacing:.14em;text-transform:uppercase;padding:10px 24px;transition:color .2s}
+.more[hidden]{display:none}
+.more svg{width:76px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}
+.more:hover{color:var(--fg)}
+.more:hover svg{transform:translateY(3px)}
+.more.up svg{transform:rotate(180deg)}
+.more.up:hover svg{transform:rotate(180deg) translateY(3px)}
 </style>
 </head>
 <body>
@@ -437,6 +445,7 @@ html{overflow-x:clip}
     <div class="wrap">
       <div class="sec-top"><p class="label">Archive</p><div class="tabs" id="archTabs" role="toolbar" aria-label="Filter archive"></div></div>
       <ol class="archive" id="archive"></ol>
+      <button class="more" id="archMore" type="button" aria-expanded="false"><span class="more-t">Show more</span><svg viewBox="0 0 48 14" aria-hidden="true"><path d="M2 2 L24 12 L46 2"/></svg></button>
     </div>
   </section>
 
@@ -822,8 +831,29 @@ window.RESIDENTS = [
   tabs.addEventListener('click', e => {
     const b = e.target.closest('.tab'); if (!b) return;
     $$('.tab', tabs).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
-    $$('.row').forEach(r => r.classList.toggle('hide', b.dataset.c !== 'alle' && r.dataset.cat !== b.dataset.c));
+    cat = b.dataset.c; open = false; applyArchive();
   });
+  /* Archiv: erst nur die neuesten 5 Events, Rest über „Show more“ */
+  const LIMIT = 5, more = $('#archMore');
+  let cat = 'alle', open = false;
+  function applyArchive() {
+    let n = 0;
+    $$('.row').forEach(r => {
+      const inCat = cat === 'alle' || r.dataset.cat === cat;
+      if (inCat) n++;
+      r.classList.toggle('hide', !inCat);
+      r.classList.toggle('over', inCat && !open && n > LIMIT);
+    });
+    more.hidden = n <= LIMIT;
+    more.classList.toggle('up', open);
+    more.setAttribute('aria-expanded', open);
+    $('.more-t', more).textContent = open ? 'Show less' : `Show more (${n - LIMIT})`;
+  }
+  more.addEventListener('click', () => {
+    open = !open; applyArchive();
+    if (!open) $('#archiv').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  applyArchive();
 
   /* Anfrage */
   const form = $('#form');
