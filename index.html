@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MUTABØR – welcome to the afterlife</title>
-<meta name="description" content="MUTABØR ist eine Techno-Gruppe aus Erfurt: Events, Artist-Booking und Stage-Produktion seit 2020.">
+<meta name="description" content="MUTABØR is a techno group from Erfurt, Germany: events, artist booking and stage production since 2020.">
 <meta name="theme-color" content="#050607">
 <!-- TESTVERSION: Die nächste Zeile vor dem echten Livegang löschen -->
 <meta name="robots" content="noindex, nofollow">
 <meta property="og:title" content="MUTABØR – welcome to the afterlife">
-<meta property="og:description" content="Techno-Gruppe aus Erfurt. Events, Booking, Produktion.">
+<meta property="og:description" content="Techno group from Erfurt. Events, booking, stage production.">
 <meta property="og:image" content="og.jpg">
 <link rel="icon" href="favicon.png">
 <link rel="preload" href="img/video-poster.webp" as="image">
@@ -158,7 +158,7 @@ h1,h2,h3,p{margin:0}
 .services span{color:var(--mute);font-size:15px}
 
 /* Artists – Karten mit Tiefe */
-.roster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,1.8vw,24px);perspective:1200px}
+.roster{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,24px);perspective:1200px}
 .card{cursor:pointer;transform-style:preserve-3d;transition:transform .5s var(--ease)}
 .card .ph{position:relative;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:var(--raise);box-shadow:var(--shadow-card);transition:box-shadow .5s var(--ease)}
 .card img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.85);transform:scale(1.06);transition:filter .6s var(--ease),transform .8s var(--ease)}
@@ -185,20 +185,53 @@ h1,h2,h3,p{margin:0}
 .tab:hover{color:var(--fg);border-color:#ffffff33}
 .tab.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .archive{list-style:none;margin:0;padding:0}
-.row{display:grid;grid-template-columns:120px 1fr 1fr 24px;gap:20px;padding:18px 16px;margin:0 -16px;border-radius:12px;align-items:baseline;transition:background .25s}
 .row+.row{box-shadow:0 -1px 0 var(--line)}
-.row:hover{background:#ffffff06}
-.row .d{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--mute);font-variant-numeric:tabular-nums}
-.row .t{font-size:17px;font-weight:500;display:flex;align-items:baseline;gap:10px}
-.row.festival .t::after{content:"Festival";font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ice)}
-.row .v{color:#e9eeeda6;font-size:15px}
-.row .more{grid-column:2/4;font-size:14px;line-height:1.7;color:var(--mute);display:none}
-.row .more b{color:var(--fg);font-weight:500}
-.row.has{cursor:pointer}
-.row .tg{color:var(--mute);font-size:20px;line-height:1;transition:transform .3s var(--ease)}
-.row.open .more{display:block}
-.row.open .tg{transform:rotate(45deg)}
 .row.hide{display:none}
+.row-head{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:120px 1fr 1fr 24px;gap:20px;padding:18px 16px;border-radius:12px;align-items:baseline;cursor:pointer;transition:background .25s}
+.row-head:hover{background:#ffffff06}
+.row-head:focus-visible{outline:1px solid var(--ice);outline-offset:-1px}
+.row .d{font-family:var(--display);font-weight:700;font-size:14px;letter-spacing:.02em;color:var(--mute);font-variant-numeric:tabular-nums}
+.row .t{font-size:17px;font-weight:600;display:flex;align-items:baseline;gap:10px}
+.row.festival .t::after{content:"Festival";font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ice)}
+.row .v{color:#e9eeeda6;font-size:15px}
+.row .tg{color:var(--mute);font-size:20px;line-height:1;transition:transform .3s var(--ease)}
+.row.open .tg{transform:rotate(45deg)}
+.row.open .row-head{background:#ffffff06}
+.detail{display:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding:8px 16px 30px}
+.row.open .detail{display:grid;animation:drop .45s var(--ease)}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.media{display:grid;gap:10px}
+.media.n3{grid-template-columns:repeat(3,1fr)}
+.media.n2{grid-template-columns:repeat(2,1fr)}
+.media.n1{grid-template-columns:minmax(0,300px)}
+.media img,.ph-tile{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:var(--raise);box-shadow:var(--shadow-card)}
+.ph-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#ffffff33;font-size:12px;letter-spacing:.06em;border:1px dashed #ffffff1a;box-shadow:none}
+.ph-tile .mark{width:34px;height:34px}
+.ig-embed{width:100%;max-width:420px;height:560px;border:0;border-radius:12px;background:#fff}
+.info{display:flex;flex-direction:column;gap:14px}
+.facts{margin:0}
+.facts>div{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.facts dt{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding-top:3px}
+.facts dd{margin:0}
+.lu-k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-top:4px}
+.lu{list-style:none;margin:-4px 0 0;padding:0;font-size:15px;line-height:1.75}
+.lu.cols{columns:2;column-gap:20px}
+.lu li{break-inside:avoid;padding-left:14px;position:relative;color:#e9eeedb3}
+.lu li::before{content:"";position:absolute;left:0;top:.75em;width:5px;height:5px;border-radius:50%;background:#ffffff33}
+.lu li.res{color:var(--fg);font-weight:600}
+.lu li.res::before{background:var(--ice)}
+.lu i{font-style:normal;color:var(--mute);font-weight:400}
+.lu-tba{color:var(--mute);font-size:15px;margin-top:-6px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.acts .btn{height:44px;padding:0 20px;font-size:14px}
+
+/* Instagram-Direktlink auf Artist-Karten */
+.c-ig{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#050607a6;border:1px solid #ffffff26;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--fg);transition:background .2s,border-color .2s,color .2s}
+.c-ig svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6}
+.c-ig svg .f{fill:currentColor;stroke:none}
+.c-ig:hover{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.p-foot .btn{height:46px;padding:0 20px}
+.p-foot{flex-wrap:wrap}
 
 /* Kontakt */
 .contact{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(40px,7vw,110px);align-items:start}
@@ -267,10 +300,9 @@ h1,h2,h3,p{margin:0}
 
 /* Responsive */
 @media (max-width:960px){
-  .roster{grid-template-columns:repeat(3,1fr)}
-  .row{grid-template-columns:100px 1fr 24px}
+  .roster{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .row-head{grid-template-columns:100px 1fr 24px}
   .row .v{grid-column:2}
-  .row .more{grid-column:2/3}
   .row .tg{grid-row:1;grid-column:3}
 }
 @media (max-width:780px){
@@ -281,9 +313,9 @@ h1,h2,h3,p{margin:0}
   .links a{font-size:22px;font-weight:300;padding:12px 0;border-bottom:1px solid var(--line)}
   .links a.cta{border:0;border-radius:0;padding:12px 0;color:var(--ice)}
   .burger{display:block}
-  .event,.contact,.rider-in{grid-template-columns:1fr}
+  .event,.contact,.rider-in,.detail{grid-template-columns:1fr}
   .services{grid-template-columns:1fr;gap:4px}
-  .roster{grid-template-columns:repeat(2,1fr)}
+  .roster{grid-template-columns:repeat(2,minmax(0,1fr))}
   .modal{padding:0}
   .modal-in{grid-template-columns:1fr;max-height:100svh;height:100svh;overflow-y:auto;border-radius:0}
   .p-img{height:44vh}
@@ -297,15 +329,21 @@ h1,h2,h3,p{margin:0}
   .window h2{font-size:9.4vw}
   .form{grid-template-columns:1fr}
   .spec>div{grid-template-columns:1fr;gap:2px}
-  .row{grid-template-columns:1fr 24px;gap:4px 12px;padding:16px 0;margin:0}
-  .row .d,.row .t,.row .v,.row .more{grid-column:1}
+  .row-head{grid-template-columns:1fr 24px;gap:4px 12px;padding:16px 4px}
+  .row .d,.row .t,.row .v{grid-column:1}
   .row .tg{grid-column:2;grid-row:1}
+  .detail{padding:4px 4px 26px}
+  .lu.cols{columns:1}
+  .media.n1{grid-template-columns:minmax(0,220px)}
   .form-foot{flex-direction:column;align-items:stretch}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .js .rv{opacity:1;transform:none}
 }
+.legal h2 small{display:block;font-size:.38em;font-weight:500;color:var(--mute);margin-top:8px;letter-spacing:0}
+html{overflow-x:clip}
+@media (max-width:420px){.card h3{font-size:14px}}
 </style>
 </head>
 <body>
@@ -317,7 +355,7 @@ h1,h2,h3,p{margin:0}
        4. Script   Logik (Tiefe/Parallax, Profile, Formular)
      Bilder: img/   Schriften: fonts/   Logo: logo.png
      ===================================================================== -->
-<a class="skip" href="#main">Zum Inhalt</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <!-- Fester Hintergrund (Ebene 0) -->
 <div class="stage" aria-hidden="true">
@@ -329,26 +367,26 @@ h1,h2,h3,p{margin:0}
 </div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="MUTABØR Startseite"><span class="mark"></span>MUTABØR</a>
-  <nav class="links" aria-label="Hauptnavigation">
+  <a class="brand" href="#top" aria-label="MUTABØR home"><span class="mark"></span>MUTABØR</a>
+  <nav class="links" aria-label="Main navigation">
     <a href="#next">Events</a>
     <a href="#artists">Artists</a>
-    <a href="#archiv">Archiv</a>
-    <a href="#kontakt" class="cta">Anfrage</a>
+    <a href="#archiv">Archive</a>
+    <a href="#kontakt" class="cta">Book us</a>
   </nav>
-  <button class="burger" id="burger" aria-label="Menü" aria-expanded="false"><span></span><span></span></button>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 
 <!-- HERO (Ebene 1) -->
 <section class="hero" id="top">
   <div class="hero-in" id="heroIn">
-    <p class="kicker">Techno-Gruppe · Erfurt</p>
+    <p class="kicker">Techno group · Erfurt</p>
     <h1>MUTABØR</h1>
     <p class="slogan">welcome to the afterlife.</p>
-    <p class="sub">Events, Booking und Stage-Produktion seit 2020.</p>
+    <p class="sub">Events, artist booking and stage production since 2020.</p>
     <div class="actions">
-      <a class="btn" href="#kontakt">Anfrage</a>
-      <a class="btn ghost" href="#next">Nächstes Event</a>
+      <a class="btn" href="#kontakt">Book us</a>
+      <a class="btn ghost" href="#next">Next event</a>
     </div>
   </div>
   <a class="next-chip" id="heroNext" href="#next"></a>
@@ -361,10 +399,10 @@ h1,h2,h3,p{margin:0}
 
   <section class="sec" id="next">
     <div class="wrap">
-      <p class="label">Nächstes Event</p>
+      <p class="label">Next event</p>
       <div id="nextEvent"></div>
       <details class="rider">
-        <summary>Artist-Rider</summary>
+        <summary>Artist rider</summary>
         <div class="rider-in" id="rider"></div>
       </details>
     </div>
@@ -372,19 +410,19 @@ h1,h2,h3,p{margin:0}
 
   <section class="sec" id="about">
     <div class="wrap about">
-      <p class="label">Mutabør</p>
-      <p class="statement">Wir veranstalten Techno-Nächte, vertreten zwölf Artists und produzieren ganze Stages – vom Club bis zum Festival.</p>
+      <p class="label">About</p>
+      <p class="statement">We throw techno nights, represent twelve artists and produce entire stages – from club floors to festivals.</p>
       <ul class="services">
-        <li><b>Events</b><span>Eigene Reihen mit Kalif Storch, Heizhaus und Unreal.</span></li>
-        <li><b>Booking</b><span>Zwölf Artists von Hard Techno bis Vinyl.</span></li>
-        <li><b>Stages</b><span>Kuratierte Floors für Festivals und Veranstalter.</span></li>
+        <li><b>Events</b><span>Our own series with Kalif Storch, Heizhaus and Unreal.</span></li>
+        <li><b>Booking</b><span>Twelve artists, from hard techno to vinyl.</span></li>
+        <li><b>Stages</b><span>Curated floors for festivals and promoters.</span></li>
       </ul>
     </div>
   </section>
 
   <section class="sec" id="artists">
     <div class="wrap">
-      <div class="sec-top"><p class="label">Artists</p><p class="hint">Antippen für Profil &amp; Booking</p></div>
+      <div class="sec-top"><p class="label">Artists</p><p class="hint">Tap for profile &amp; booking</p></div>
       <ul class="roster" id="roster"></ul>
     </div>
   </section>
@@ -392,11 +430,11 @@ h1,h2,h3,p{margin:0}
 </div>
 
 <!-- FENSTER: Hintergrund scheint durch -->
-<section class="window" aria-label="Hausregeln">
+<section class="window" aria-label="House rules">
   <div class="window-img"><img src="img/druckerei-29.webp" alt="" loading="lazy"></div>
   <div class="wrap window-in">
-    <h2>Kein Platz für Hass.<br><span>Nur für Bass.</span></h2>
-    <p class="rules">Keine Diskriminierung · Grenzen respektieren · Ab 18 mit Ausweis · Achtet aufeinander</p>
+    <h2>No room for hate.<br><span>Only for bass.</span></h2>
+    <p class="rules">No discrimination · Respect boundaries · 18+ with valid ID · Look out for each other</p>
   </div>
 </section>
 
@@ -405,7 +443,7 @@ h1,h2,h3,p{margin:0}
 
   <section class="sec" id="archiv">
     <div class="wrap">
-      <div class="sec-top"><p class="label">Archiv</p><div class="tabs" id="archTabs" role="toolbar" aria-label="Archiv filtern"></div></div>
+      <div class="sec-top"><p class="label">Archive</p><div class="tabs" id="archTabs" role="toolbar" aria-label="Filter archive"></div></div>
       <ol class="archive" id="archive"></ol>
     </div>
   </section>
@@ -413,30 +451,30 @@ h1,h2,h3,p{margin:0}
   <section class="sec" id="kontakt">
     <div class="wrap contact">
       <div>
-        <p class="label">Anfrage</p>
-        <p class="statement small">Booking, Stages, Kooperationen.</p>
+        <p class="label">Booking &amp; contact</p>
+        <p class="statement small">Bookings, stages, collaborations.</p>
         <dl class="mails">
           <dt>Booking</dt><dd><a href="mailto:robin@mutabor.agency">robin@mutabor.agency</a></dd>
-          <dt>Allgemein &amp; Presse</dt><dd><a href="mailto:info@mutabor.space">info@mutabor.space</a></dd>
+          <dt>General &amp; press</dt><dd><a href="mailto:info@mutabor.space">info@mutabor.space</a></dd>
         </dl>
       </div>
       <form class="form card-elev" id="form" novalidate>
-        <label class="f full"><span>Anliegen</span>
+        <label class="f full"><span>Request</span>
           <select name="type" id="type">
-            <option value="booking">Artist buchen</option>
-            <option value="stage">Stage / Floor-Produktion</option>
-            <option value="event">Event-Kooperation</option>
-            <option value="press">Presse</option>
-            <option value="other">Sonstiges</option>
+            <option value="booking">Book an artist</option>
+            <option value="stage">Stage / floor production</option>
+            <option value="event">Event collaboration</option>
+            <option value="press">Press</option>
+            <option value="other">Other</option>
           </select>
         </label>
-        <label class="f full" id="artistField"><span>Artist</span><select name="artist" id="artist"><option value="">Noch offen</option></select></label>
-        <label class="f"><span>Datum</span><input type="date" name="date"></label>
-        <label class="f"><span>Ort</span><input name="venue" placeholder="Club, Festival, Stadt"></label>
+        <label class="f full" id="artistField"><span>Artist</span><select name="artist" id="artist"><option value="">Not decided yet</option></select></label>
+        <label class="f"><span>Date</span><input type="date" name="date"></label>
+        <label class="f"><span>Location</span><input name="venue" placeholder="Club, festival, city"></label>
         <label class="f"><span>Name *</span><input name="name" autocomplete="name" required></label>
-        <label class="f"><span>E-Mail *</span><input type="email" name="email" autocomplete="email" required></label>
-        <label class="f full"><span>Nachricht</span><textarea name="msg" rows="3" placeholder="Kapazität, Slot, Budget …"></textarea></label>
-        <div class="f full form-foot"><p class="err" id="err" role="alert"></p><button class="btn" type="submit">Mail öffnen</button></div>
+        <label class="f"><span>Email *</span><input type="email" name="email" autocomplete="email" required></label>
+        <label class="f full"><span>Message</span><textarea name="msg" rows="3" placeholder="Capacity, slot, budget …"></textarea></label>
+        <div class="f full form-foot"><p class="err" id="err" role="alert"></p><button class="btn" type="submit">Open email</button></div>
       </form>
     </div>
   </section>
@@ -447,8 +485,8 @@ h1,h2,h3,p{margin:0}
       <nav class="foot-links">
         <a href="https://www.instagram.com/mutabor.de/" target="_blank" rel="noopener">Instagram</a>
         <a href="https://soundcloud.com/mutabor-erfurt" target="_blank" rel="noopener">SoundCloud</a>
-        <a href="#" data-open="impressum">Impressum</a>
-        <a href="#" data-open="datenschutz">Datenschutz</a>
+        <a href="#" data-open="impressum">Imprint</a>
+        <a href="#" data-open="datenschutz">Privacy</a>
       </nav>
       <p class="copy">© <span id="year">2026</span> Mutabør</p>
     </div>
@@ -461,7 +499,7 @@ h1,h2,h3,p{margin:0}
 <div class="modal" id="panel" role="dialog" aria-modal="true" aria-labelledby="pName" hidden>
   <div class="modal-bg" data-close></div>
   <article class="modal-in">
-    <button class="x" data-close aria-label="Schließen">×</button>
+    <button class="x" data-close aria-label="Close">×</button>
     <div class="p-img"><img id="pImg" alt=""></div>
     <div class="p-body">
       <p class="label" id="pTags"></p>
@@ -471,8 +509,9 @@ h1,h2,h3,p{margin:0}
       <div class="p-links" id="pLinks"></div>
       <div class="p-sc" id="pSc"></div>
       <div class="p-foot">
-        <a class="btn" id="pBook" href="#kontakt">Booking anfragen</a>
-        <span><button class="arrow" id="pPrev" aria-label="Vorheriger Artist">←</button><button class="arrow" id="pNext" aria-label="Nächster Artist">→</button></span>
+        <a class="btn" id="pBook" href="#kontakt">Book this artist</a>
+        <a class="btn ghost" id="pInsta" href="#" target="_blank" rel="noopener">Instagram ↗</a>
+        <span><button class="arrow" id="pPrev" aria-label="Previous artist">←</button><button class="arrow" id="pNext" aria-label="Next artist">→</button></span>
       </div>
     </div>
   </article>
@@ -480,8 +519,8 @@ h1,h2,h3,p{margin:0}
 
 <!-- Rechtliches -->
 <div class="legal" id="impressum" hidden><div class="legal-in">
-  <button class="x" data-lclose aria-label="Schließen">×</button>
-  <h2>Impressum</h2>
+  <button class="x" data-lclose aria-label="Close">×</button>
+  <h2>Imprint <small>(Impressum)</small></h2>
   <h3>Angaben gemäß § 5 DDG</h3><p>Dominic Koch<br>Talstraße 12a<br>99089 Erfurt<br>Deutschland</p>
   <h3>Kontakt</h3><p>E-Mail: <a href="mailto:dominic@mutabor.space">dominic@mutabor.space</a></p>
   <h3>Umsatzsteuer-ID</h3><p>gemäß § 27a UStG: DE367506292</p>
@@ -489,15 +528,16 @@ h1,h2,h3,p{margin:0}
   <h3>Haftung</h3><p>Die Inhalte wurden mit größter Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität übernehmen wir keine Gewähr. Für verlinkte externe Seiten sind ausschließlich deren Betreiber verantwortlich.</p>
 </div></div>
 <div class="legal" id="datenschutz" hidden><div class="legal-in">
-  <button class="x" data-lclose aria-label="Schließen">×</button>
-  <h2>Datenschutz</h2>
+  <button class="x" data-lclose aria-label="Close">×</button>
+  <h2>Privacy policy <small>(Datenschutzerklärung)</small></h2>
   <h3>1. Verantwortlicher</h3><p>Dominic Koch, Talstraße 12a, 99089 Erfurt, <a href="mailto:dominic@mutabor.space">dominic@mutabor.space</a></p>
   <h3>2. Hosting &amp; Logfiles</h3><p>Beim Aufruf verarbeitet unser Hoster technisch notwendige Daten (IP-Adresse, Zeitpunkt, aufgerufene Seite, Browser) in Server-Logfiles, um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). [HOSTER EINTRAGEN – Name, Anschrift, AV-Vertrag]</p>
   <h3>3. Keine Cookies, kein Tracking</h3><p>Diese Website setzt keine Cookies und nutzt keine Analyse- oder Werbedienste. Schriften werden lokal geladen.</p>
   <h3>4. SoundCloud</h3><p>Der SoundCloud-Player in den Artist-Profilen lädt erst nach Klick auf „Player laden“ (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Dann wird eine Verbindung zu SoundCloud Global Limited &amp; Co. KG (Berlin) aufgebaut und u. a. deine IP-Adresse übertragen.</p>
   <h3>5. Anfrageformular &amp; E-Mail</h3><p>Das Formular speichert und überträgt nichts – es öffnet nur dein Mailprogramm. Schickst du die Mail ab, verarbeiten wir deine Angaben zur Bearbeitung der Anfrage (Art. 6 Abs. 1 lit. b DSGVO).</p>
-  <h3>6. Externe Links</h3><p>Links zu Instagram, SoundCloud, Resident Advisor oder Ticketanbietern führen auf fremde Seiten; dort gelten deren Datenschutzerklärungen.</p>
-  <h3>7. Deine Rechte</h3><p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch sowie Beschwerde beim Thüringer Landesbeauftragten für den Datenschutz und die Informationsfreiheit (TLfDI).</p>
+  <h3>6. Instagram-Beiträge</h3><p>Im Archiv können einzelne Instagram-Beiträge angezeigt werden. Sie laden erst nach deinem Klick auf „Show post here“ (Einwilligung, Art. 6 Abs. 1 lit. a DSGVO). Dann wird eine Verbindung zu Meta Platforms Ireland Ltd. (Dublin, Irland) aufgebaut, und es werden u. a. deine IP-Adresse und ggf. Cookies von Instagram verarbeitet.</p>
+  <h3>7. Externe Links</h3><p>Links zu Instagram, SoundCloud, Resident Advisor oder Ticketanbietern führen auf fremde Seiten; dort gelten deren Datenschutzerklärungen.</p>
+  <h3>8. Deine Rechte</h3><p>Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit, Widerspruch sowie Beschwerde beim Thüringer Landesbeauftragten für den Datenschutz und die Informationsfreiheit (TLfDI).</p>
 </div></div>
 
 <script>
@@ -510,56 +550,58 @@ window.NEXT = [
   {
     date: "2026-12-31", title: "Silvester Kalif × Mutabor",
     venue: "Kalif Storch", city: "Erfurt", address: "Zum Güterbahnhof 20, 99085 Erfurt",
-    doors: "22:00", end: "07:00", age: "18+, nur mit gültigem Ausweis",
+    doors: "22:00", end: "07:00", age: "18+, valid ID required",
     genre: "Trance / Industrial",
     lineup: ["KNTRLVRLST", "Tatti", "N8schicht b2b Jatra", "DJ Peeltrance b2b Alisa Stovik", "Alive b2b Lenora"],
-    tickets: "https://ra.co/events/2586212", ticketLabel: "Tickets via tixforgigs",
+    tickets: "https://ra.co/events/2586212", ticketLabel: "Tickets",
     partner: "Kalif Storch",
-    notes: ["Es gilt das Awareness-Konzept des Kalif Storch – sprecht das Team an, wenn etwas nicht passt."]
+    notes: ["Kalif Storch’s awareness concept applies – talk to the team if anything feels wrong."]
   }
 ];
 
 /* ==== ARTIST-RIDER (Vorlage – vom Team bestätigen) ==== */
 window.ARTIST_RIDER = {
   tech: [
-    ["Player", "3–4 × Pioneer CDJ-3000 (Link verbunden)"],
-    ["Mixer", "Pioneer DJM-V10 oder DJM-A9 / DJM-900NXS2"],
-    ["Vinyl", "2 × Technics SL-1210 MK2+ für Vinyl-Sets (S2TF, MMXIXDJ, BODI)"],
-    ["Monitoring", "2 × aktive Booth-Monitore, separat regelbar"],
-    ["Live-Act", "TRITØNUS: DI für Geige + Laptop-Platz, 2 × Schuko am Pult"],
-    ["Strom / Pult", "stabile, entkoppelte DJ-Fläche, Licht am Pult"]
+    ["Players", "3–4 × Pioneer CDJ-3000 (linked)"],
+    ["Mixer", "Pioneer DJM-V10 or DJM-A9 / DJM-900NXS2"],
+    ["Vinyl", "2 × Technics SL-1210 MK2+ for vinyl sets (S2TF, MMXIXDJ, BODI)"],
+    ["Monitoring", "2 × active booth monitors, separately adjustable"],
+    ["Live act", "TRITØNUS: DI for violin + laptop space, 2 × power sockets at the booth"],
+    ["Booth", "stable, decoupled DJ surface, booth light"]
   ],
   hospitality: [
-    ["Gästeliste", "+1 pro Artist, Headliner nach Absprache"],
-    ["Getränke", "Wasser + Getränke-Bons für Artists & Crew"],
-    ["Anreise", "Fahrtkosten bzw. Transfer nach Vereinbarung"],
-    ["Übernachtung", "ab längerer Anreise nach Absprache"],
-    ["Slot", "Set-Zeiten und Übergaben spätestens 7 Tage vorher fix"],
-    ["Content", "Logo + Pressefotos werden nach Bestätigung geliefert"]
+    ["Guest list", "+1 per artist, headliners by arrangement"],
+    ["Drinks", "Water + drink tokens for artists & crew"],
+    ["Travel", "Travel costs or transfer as agreed"],
+    ["Accommodation", "for longer journeys, by arrangement"],
+    ["Slot", "Set times and changeovers fixed at least 7 days ahead"],
+    ["Content", "Logo + press photos delivered after confirmation"]
   ]
 };
 
 /* ==== ARCHIV ====
-   cat: festival | warehouse | klubnacht | heizhaus | auswaerts  ·  host:false = nur Artists im Line-up */
+   cat: festival | warehouse | klubnacht | heizhaus | auswaerts  ·  host:false = nur Artists im Line-up
+   images: 1–3 Bilder (img/archive/…), ohne images erscheinen Platzhalter
+   post:   Link zum Instagram-Beitrag (…/p/CODE/ oder …/reel/CODE/) – dann gibt es „Beitrag hier anzeigen“ */
 window.ARCHIVE = [
   { date: "2026-11-20", cat: "klubnacht", host: true, title: "Klubnacht N°134 × Mutabor", venue: "Kalif Storch", city: "Erfurt", lineup: ["William Luck", "Schnoxine"] },
   { date: "2026-10-10", cat: "klubnacht", host: true, title: "Klubnacht N°131 × Mutabor", venue: "Kalif Storch", city: "Erfurt", lineup: [] },
-  { date: "2026-09-19", cat: "festival", host: true, title: "6 YRS Mutabor", venue: "Heizhaus", city: "Gebesee", note: "Main: Hardtechno & Trance · Fremd Stage: Groove", lineup: ["Trümmer (live)", "Luciid b2b Obscure Shape", "Bertzihertzi"] },
-  { date: "2026-08-29", cat: "heizhaus", host: true, title: "Community Night mit Mutabor", venue: "Heizhaus", city: "Gebesee", lineup: ["Sodabass", "Jatra", "Sonitus", "Yass Chättmann", "Tom F", "M!M!", "Kivi", "Mascha Roth", "Subko", "Fabio", "DJ Peeltrance", "DJ Kornnatter", "Alive", "Lenora", "Yung Maus", "Tørch", "Lydor", "Løz"] },
-  { date: "2026-07-11", cat: "festival", host: true, title: "Katharsis Festival", venue: "Heizhaus", city: "Gebesee", note: "Mit Mutabor & Bassbuben · drei Floors", lineup: ["RIKHTER (live)", "NEEK", "DJ Achim Feuervogel", "Eva Charley", "Entzugsklinique", "Scubapro", "Jaszaloth", "N8schicht x Creme", "Ony", "Junique", "Tekknz", "Vivex", "SINNR", "KYSR b2b Benke", "Kruqz", "AART", "L&L", "Paul Neumann", "Viertakteschlaganfall", "Bassgefahr", "Schranzkind", "Ratterreng"] },
-  { date: "2026-06-19", cat: "festival", host: true, title: "Hive Festival – Sleepless Stage", venue: "Ferropolis", city: "Gräfenhainichen", note: "19.–21.06.2026", lineup: [] },
+  { date: "2026-09-19", cat: "festival", host: true, title: "6 YRS Mutabor", venue: "Heizhaus", city: "Gebesee", note: "Main: hard techno & trance · Fremd stage: groove", lineup: ["Trümmer (live)", "Luciid b2b Obscure Shape", "Bertzihertzi"] },
+  { date: "2026-08-29", cat: "heizhaus", host: true, title: "Community Night with Mutabor", venue: "Heizhaus", city: "Gebesee", lineup: ["Sodabass", "Jatra", "Sonitus", "Yass Chättmann", "Tom F", "M!M!", "Kivi", "Mascha Roth", "Subko", "Fabio", "DJ Peeltrance", "DJ Kornnatter", "Alive", "Lenora", "Yung Maus", "Tørch", "Lydor", "Løz"] },
+  { date: "2026-07-11", cat: "festival", host: true, title: "Katharsis Festival", venue: "Heizhaus", city: "Gebesee", note: "With Mutabør & Bassbuben · three floors", lineup: ["RIKHTER (live)", "NEEK", "DJ Achim Feuervogel", "Eva Charley", "Entzugsklinique", "Scubapro", "Jaszaloth", "N8schicht x Creme", "Ony", "Junique", "Tekknz", "Vivex", "SINNR", "KYSR b2b Benke", "Kruqz", "AART", "L&L", "Paul Neumann", "Viertakteschlaganfall", "Bassgefahr", "Schranzkind", "Ratterreng"] },
+  { date: "2026-06-19", cat: "festival", host: true, title: "Hive Festival – Sleepless Stage", venue: "Ferropolis", city: "Gräfenhainichen", note: "19.–21.06.2026", lineup: [], images: ["img/archive/hive-sleepless-1.webp", "img/archive/hive-sleepless-2.webp", "img/archive/hive-sleepless-3.webp"] },
   { date: "2026-03-07", cat: "heizhaus", host: true, title: "CAOZ & Mutabor", venue: "Heizhaus", city: "Gebesee", lineup: ["Meyhartt", "Emma S", "SINNR", "Expugnator"] },
-  { date: "2025-12-31", cat: "klubnacht", host: true, title: "Silvester Rave", venue: "Kalif Storch", city: "Erfurt", lineup: ["Trancestrudel", "Dice", "Jatra b2b N8chtschicht", "SINNR b2b Felix Kruell", "Sonitus", "Cat-J"] },
-  { date: "2025-12-13", cat: "heizhaus", host: true, title: "Locals Night", venue: "Heizhaus", city: "Gebesee", lineup: ["Laviena b2b Jatra", "Vluna b2b Alisa Stovik", "Tritønus b2b N8chtschicht", "Paul Neumann b2b Hardscope", "Tom F b2b DGSN"] },
-  { date: "2025-10-31", cat: "auswaerts", host: true, title: "Unreal – Halloween", venue: "Jahrhunderthalle", city: "Bochum", lineup: ["Nico Moreno", "Cloudy", "Kuko", "Johannes Schuster"] },
-  { date: "2025-10-24", cat: "klubnacht", host: true, title: "Klubnacht N°112 × Mutabor", venue: "Kalif Storch", city: "Erfurt", lineup: ["Hotboi2300", "Alisa Stovik", "Jaszaloth", "Jatra", "Mxuz", "DJ Traytex"] },
-  { date: "2025-10-02", cat: "warehouse", host: true, title: "Unreal – Warehouse", venue: "Alte Funke Druckerei", city: "Erfurt", lineup: ["Adrián Mills", "Fumi", "Johannes Schuster", "Kuko", "Nizzy b2b Ronnex", "Novah"] },
-  { date: "2025-09-04", cat: "auswaerts", host: true, title: "135+ mit Uhrwerk der Nacht & Mutabor", venue: "Bahnwärter Thiel", city: "München", lineup: ["Jaszaloth", "Jatra", "John Roness", "MAVALU", "MCP", "Sascha Lauren", "TheraBeats", "TUTTOBENE"] },
-  { date: "2025-08-30", cat: "festival", host: true, title: "5 Years Mutabor", venue: "Heizhaus", city: "Gebesee", note: "Main · Hof · Fremd Floor", lineup: ["Raxeller", "Jaszaloth", "Jatra", "Laviena", "RTZ", "SINNR", "Tritønus", "Trancemaster Krause", "Cheikh", "Parisha", "Reikii", "Asvpnørm", "DGSN", "Facility", "Nizzy", "Pangea", "Ronnex", "Tom F.", "Yass Chättmann"] },
-  { date: "2025-05-24", cat: "warehouse", host: true, title: "Unreal × Mutabor – Last Warehouse Rave", venue: "Alte Funke Druckerei", city: "Erfurt", lineup: ["Alignment", "Cara Elizabeth", "Jatra b2b Laviena", "O.B.I.", "Øtta"] },
-  { date: "2025-05-10", cat: "festival", host: false, title: "Harbour Festival", venue: "Westhafen", city: "Leipzig", note: "Mutabor-Residents im Line-up", lineup: ["Jatra", "Tritønus", "Cara Elizabeth", "Johannes Schuster", "Kaiser", "Kuko", "u. v. m."] },
-  { date: "2025-04-20", cat: "klubnacht", host: true, title: "Klubnacht N°106", venue: "Kalif Storch", city: "Erfurt", lineup: ["Nikolina", "Dasstudach", "Jatra b2b Syna", "SINNR", "MMXIXDJ"] },
-  { date: "2024-09-20", cat: "warehouse", host: true, title: "Warehouse Rave", venue: "Druckerei Bindersleben", city: "Erfurt", lineup: [] }
+  { date: "2025-12-31", cat: "klubnacht", host: true, title: "New Year’s Eve Rave", venue: "Kalif Storch", city: "Erfurt", lineup: ["Trancestrudel", "Dice", "Jatra b2b N8chtschicht", "SINNR b2b Felix Kruell", "Sonitus", "Cat-J"], post: "https://www.instagram.com/reel/DRfK5dCArR9/" },
+  { date: "2025-12-13", cat: "heizhaus", host: true, title: "Locals Night", venue: "Heizhaus", city: "Gebesee", lineup: ["Laviena b2b Jatra", "Vluna b2b Alisa Stovik", "Tritønus b2b N8chtschicht", "Paul Neumann b2b Hardscope", "Tom F b2b DGSN"], post: "https://www.instagram.com/p/DRiAgJgiHqq/" },
+  { date: "2025-10-31", cat: "auswaerts", host: true, title: "Unreal – Halloween", venue: "Jahrhunderthalle", city: "Bochum", lineup: ["Nico Moreno", "Cloudy", "Kuko", "Johannes Schuster"], images: ["img/archive/unreal-bochum.webp"] },
+  { date: "2025-10-24", cat: "klubnacht", host: true, title: "Klubnacht N°112 × Mutabor", venue: "Kalif Storch", city: "Erfurt", lineup: ["Hotboi2300", "Alisa Stovik", "Jaszaloth", "Jatra", "Mxuz", "DJ Traytex"], images: ["img/archive/klubnacht-112.webp"] },
+  { date: "2025-10-02", cat: "warehouse", host: true, title: "Unreal – Warehouse", venue: "Alte Funke Druckerei", city: "Erfurt", lineup: ["Adrián Mills", "Fumi", "Johannes Schuster", "Kuko", "Nizzy b2b Ronnex", "Novah"], images: ["img/archive/unreal-erfurt.webp"] },
+  { date: "2025-09-04", cat: "auswaerts", host: true, title: "135+ with Uhrwerk der Nacht & Mutabor", venue: "Bahnwärter Thiel", city: "Munich", lineup: ["Jaszaloth", "Jatra", "John Roness", "MAVALU", "MCP", "Sascha Lauren", "TheraBeats", "TUTTOBENE"] },
+  { date: "2025-08-30", cat: "festival", host: true, title: "5 Years Mutabor", venue: "Heizhaus", city: "Gebesee", note: "Main · Courtyard · Fremd floor", lineup: ["Raxeller", "Jaszaloth", "Jatra", "Laviena", "RTZ", "SINNR", "Tritønus", "Trancemaster Krause", "Cheikh", "Parisha", "Reikii", "Asvpnørm", "DGSN", "Facility", "Nizzy", "Pangea", "Ronnex", "Tom F.", "Yass Chättmann"], images: ["img/archive/5-years.webp"] },
+  { date: "2025-05-24", cat: "warehouse", host: true, title: "Unreal × Mutabor – Last Warehouse Rave", venue: "Alte Funke Druckerei", city: "Erfurt", lineup: ["Alignment", "Cara Elizabeth", "Jatra b2b Laviena", "O.B.I.", "Øtta"], images: ["img/archive/unreal-last-warehouse.webp"] },
+  { date: "2025-05-10", cat: "festival", host: false, title: "Harbour Festival", venue: "Westhafen", city: "Leipzig", lineup: ["Jatra", "Tritønus", "Cara Elizabeth", "Johannes Schuster", "Kaiser", "Kuko", "and more"], images: ["img/archive/harbour-2025.webp"] },
+  { date: "2025-04-20", cat: "klubnacht", host: true, title: "Klubnacht N°106", venue: "Kalif Storch", city: "Erfurt", lineup: ["Nikolina", "Dasstudach", "Jatra b2b Syna", "SINNR", "MMXIXDJ"], images: ["img/archive/klubnacht-106.webp"] },
+  { date: "2024-09-20", cat: "warehouse", host: true, title: "Warehouse Rave", venue: "Druckerei Bindersleben", city: "Erfurt", lineup: [], images: ["img/archive/warehouse-2024-10.webp", "img/archive/warehouse-2024-29.webp", "img/archive/warehouse-2024-11.webp"] }
 ];
 
 /* ==== ARTISTS ====
@@ -567,61 +609,61 @@ window.ARCHIVE = [
 window.RESIDENTS = [
   { id: "tritonus", name: "TRITØNUS", tags: ["Violin Techno", "Schranz"], live: true,
     city: "Erfurt",
-    bio: "Die Töne des Teufels. TRITØNUS verbindet jahrhundertealte Spieltechniken auf der Geige mit treibendem Techno. Mit zehn begann er klassischen Geigenunterricht, mit sechzehn entdeckte er elektronische Musik – seit März 2022 spielt er beides zusammen als Live-Act vor Publikum. Sein Sound: hypnotisch, emotionsgeladen, impulsiv, energetisch.",
+    bio: "The devil's interval. TRITØNUS fuses centuries-old violin technique with driving techno. He started classical violin lessons at ten and discovered electronic music at sixteen – since March 2022 he has been playing both together as a live act. His sound: hypnotic, emotional, impulsive, energetic.",
     highlights: ["Hive Festival, Ferropolis", "B-Raver, Istanbul", "Big-T SoundSystem, Fribourg", "Gleis 44, Ulm"],
     links: { Instagram: "https://www.instagram.com/tritonus.666/", SoundCloud: "https://soundcloud.com/user-245730520", Linktree: "https://tr.ee/DiJBvC-gZk" },
     sc: "256944762" },
   { id: "jaszaloth", name: "JASZALOTH", tags: ["Hypnotic Hard Tool"], city: "Leipzig",
-    bio: "DJ und Produzentin aus Leipzig, seit 2016 in der Szene. Ihr Mantra: den eigenen Stil HYPNOTIC HARD TOOL immer weiter zu schärfen – kraftvolle Energie mit rhythmischer Tiefe und Drive. Ihre Sets sind keine Playlists, sondern fesselnde Klanglandschaften über Genregrenzen hinweg.",
+    bio: "DJ and producer from Leipzig, part of the scene since 2016. Her mantra: keep sharpening her own style, HYPNOTIC HARD TOOL – powerful energy with rhythmic depth and drive. Her sets aren't playlists but gripping soundscapes that cross genre lines.",
     highlights: ["Hive Festival, Ferropolis", "Kalif Storch, Erfurt", "Heizhaus, Gebesee", "Ciało, PL"],
     links: { Instagram: "https://www.instagram.com/jaszaloth/", SoundCloud: "https://soundcloud.com/jaszaloth", "Resident Advisor": "https://de.ra.co/dj/jaszaloth", Linktree: "https://tr.ee/oUdzLskOHj" },
     sc: "736886314" },
   { id: "jatra", name: "JATRA", tags: ["Hard Techno"], city: "Erfurt",
-    bio: "Jatra baut Atmosphäre, die nichts Gutes verheißt: harte, industrielle Kicks, melancholische Vocals, impulsive Acid- und Schranz-Elemente. Statt Mainstream spielt er bewusst Tracks kleiner Producer – Nischenkunst aus den Tiefen der Hölle, in der die Dunkelheit zur Musik wird.",
+    bio: "Jatra builds an atmosphere that bodes ill: hard industrial kicks, melancholic vocals, impulsive acid and schranz elements. Instead of the mainstream he deliberately plays tracks by small producers – niche art from the depths of hell, where darkness turns into music.",
     highlights: ["Hive Festival, Ferropolis", "Gleis 44, Ulm", "Kalif Storch, Erfurt"],
     links: { Instagram: "https://www.instagram.com/jatra.ef/", SoundCloud: "https://soundcloud.com/jatra_ef" },
     sc: "1219805185" },
   { id: "ronnex", name: "RONNEX", tags: ["Raw Techno", "Hypnotic"], city: "Erfurt",
-    bio: "Tiefe Basslines, hypnotische Flächen und ein Schuss Oldschool, der dem Mix eine nostalgische Note gibt. RONNEX bringt die Tanzfläche zum Beben und entwickelt seinen Sound ständig weiter – Groove in einer anderen Dimension.",
+    bio: "Deep basslines, hypnotic pads and a dash of oldschool that gives the mix a nostalgic edge. RONNEX makes the dancefloor shake and keeps evolving his sound – groove in another dimension.",
     highlights: ["Hive Festival, Ferropolis", "Outworld, Erfurt", "Kalif Storch, Erfurt", "AVA, Berlin"],
     links: { Instagram: "https://www.instagram.com/ronnex.dj/", SoundCloud: "https://on.soundcloud.com/wsyWGm2WkLZJrxQG7" },
     sc: "1148702665" },
   { id: "sinnr", name: "SINNR", tags: ["Hard Techno", "Acid", "Schranz"], city: "Erfurt",
-    bio: "Über zehn Jahre Erfahrung, kompromissloser Sound zwischen Hardtechno, Acid und Schranz. Ihre Sets sind hart, direkt, abwechslungsreich – kräftige Basslines, treibende Rhythmen, nie langweilig. Resident beim T4L-Kollektiv.",
+    bio: "Over ten years of experience, an uncompromising sound between hard techno, acid and schranz. Her sets are hard, direct and varied – heavy basslines, driving rhythms, never boring. Resident of the T4L collective.",
     highlights: ["E-Werk, Reichenbach", "Hive Festival, Ferropolis", "Kalif Storch, Erfurt"],
     links: { Instagram: "https://www.instagram.com/sinnr__/", SoundCloud: "https://soundcloud.com/sinnr-official" },
     sc: "33694279" },
   { id: "felix-kruell", name: "FELIX KRUELL", tags: ["Hard Techno"], city: "Erfurt",
-    bio: "Hard Techno ohne Umwege. Felix Kruell spielt zwischen Hamburg und dem Saarland und gehört fest zur Mutabor-Familie – mit eigenen Releases auf Spotify und Bandcamp.",
+    bio: "Hard techno, no detours. Felix Kruell plays from Hamburg to the Saarland and is a fixed part of the Mutabør family – with his own releases on Spotify and Bandcamp.",
     highlights: ["Docks, Hamburg", "Heizhaus, Gebesee", "Mauerpfeiffer, Saarbrücken"],
     links: { Instagram: "https://www.instagram.com/felixkruell/", SoundCloud: "https://soundcloud.com/felixkruell", Spotify: "https://open.spotify.com/artist/0rLJArF3jd3GuZgq5nqHnJ", Bandcamp: "https://felixkruell.bandcamp.com" },
     sc: "791949616" },
   { id: "s2tf", name: "S2TF", tags: ["Vinyl", "Groove", "Oldschool"], city: "Erfurt",
-    bio: "Seit September 2021 bei Mutabor und damit einer der ältesten Residents. Geprägt von Ben Klock, Freddy K, Marrøn, Alberto Tolo, Kaiser und Jeroen Search. Club oder Open Air – S2TF weiß, wie er die Menge in seinen Bann zieht.",
+    bio: "With Mutabør since September 2021, making him one of the longest-standing residents. Shaped by Ben Klock, Freddy K, Marrøn, Alberto Tolo, Kaiser and Jeroen Search. Club or open air – S2TF knows how to captivate a crowd.",
     highlights: ["Weisser Hase, Berlin", "Kalif Storch, Erfurt", "Heizhaus, Gebesee", "Centrum, Erfurt", "ARM, Kassel"],
     links: { Instagram: "https://www.instagram.com/s2tf.mtbr/", SoundCloud: "https://soundcloud.com/s2tf" },
     sc: "1347767" },
   { id: "mellorin", name: "MELLORIN", tags: ["Peak Time", "Melodic", "Hard Techno"], city: "Erfurt",
-    bio: "Don’t worry, the Mutabor Destruction Unit is already on the way. Ob Mitternacht, Peak oder erste Sonnenstrahlen – Mellorin mischt Hard Techno, Industrial und Schranz mit Dark Techno, Acid und Psy zu einer Reise ins Unerwartete.",
+    bio: "Don’t worry, the Mutabør Destruction Unit is already on its way. Midnight, peak time or first light – Mellorin blends hard techno, industrial and schranz with dark techno, acid and psy into a journey into the unexpected.",
     highlights: ["Hive Festival, Ferropolis", "Elipamanoke, Leipzig", "Heizhaus, Gebesee"],
     links: { Instagram: "https://www.instagram.com/mellorin.music/", SoundCloud: "https://soundcloud.com/mellorin_music" },
     sc: "1346838306" },
   { id: "mmxixdj", name: "MMXIXDJ", tags: ["Vinyl", "Oldschool"], city: "Erfurt",
-    bio: "Seit 2019 auf Platte, inspiriert von Hector Oaks, Carmen Elektro und SLIN. Oldschool-Sound mit frischem Groove – am liebsten in dunklen, verschwitzten Clubs oder bei Sonnenauf- und -untergang.",
+    bio: "Spinning records since 2019, inspired by Hector Oaks, Carmen Elektro and SLIN. Oldschool sound with a fresh groove – best in dark, sweaty clubs or at sunrise and sunset.",
     highlights: ["About Blank, Berlin", "Kalif Storch, Erfurt", "Heizhaus, Gebesee"],
     links: { Instagram: "https://www.instagram.com/mmxixdj/", SoundCloud: "https://soundcloud.com/louis-zierenner" } },
   { id: "luk-cacciatore", name: "LUK CACCIATORE", tags: ["Trance", "Bounce", "Hard Techno"], city: "Erfurt",
-    bio: "Techno-DJ und Producer aus Erfurt. Clean, explosive, banging: Hardtrance, Hardtechno und Psy-Elemente halten die Energie oben. Passion is his fuel – let him take you on a ride through the night.",
+    bio: "Techno DJ and producer from Erfurt. Clean, explosive, banging: hard trance, hard techno and psy elements keep the energy high. Passion is his fuel – let him take you on a ride through the night.",
     highlights: ["Hive Festival, Ferropolis", "Kalif Storch, Erfurt", "Heizhaus, Gebesee"],
     links: { Instagram: "https://www.instagram.com/luk__cacciatore/", SoundCloud: "https://soundcloud.com/user-156760818" },
     sc: "577526724" },
   { id: "quele", name: "QUELE", tags: ["Trance", "Bounce", "Groove"], city: "Jena",
-    bio: "Ursprünglich aus Jena, schnell ein Name in der Szene: rasante, energiegeladene Sets im groovigen Techno mit Trance- und Electro-Elementen. Clubs und Festivals in Berlin, Leipzig, Halle, Weimar – 2024 internationales Debüt in Brisbane. Mitglied bei TKKG-Kollektiv und ShakeWell, Resident bei Mutabor, gibt DJ-Workshops für FLINTA* im Kassablanca.",
+    bio: "Originally from Jena and quickly a name in the scene: fast, high-energy sets of groovy techno with trance and electro elements. Clubs and festivals in Berlin, Leipzig, Halle and Weimar – international debut in Brisbane in 2024. Member of the TKKG collective and ShakeWell, Mutabør resident, and runs DJ workshops for FLINTA* at Kassablanca.",
     highlights: ["Kassablanca, Jena", "Kalif Storch, Erfurt", "Heizhaus, Gebesee"],
     links: { Instagram: "https://www.instagram.com/quele.one/", SoundCloud: "https://soundcloud.com/fahrrad-lenka" },
     sc: "869647426" },
   { id: "bodi", name: "BODI", tags: ["Hard Techno", "Industrial", "Oldschool"], city: "Erfurt",
-    bio: "Seit 2022 Resident bei Mutabor, spezialisiert auf Hard- und Industrial-Techno – und genauso gern Oldschool und Groove. Seine Leidenschaft hat er an den Plattentellern gefunden, der Vinylsound prägt seinen Stil.",
+    bio: "Mutabør resident since 2022, specialised in hard and industrial techno – and just as happy with oldschool and groove. He found his passion on the turntables; the vinyl sound defines his style.",
     highlights: ["Hive Festival, Ferropolis", "Kalif Storch, Erfurt", "Heizhaus, Gebesee"],
     links: { Instagram: "https://www.instagram.com/bodi_mutabor.ef/", SoundCloud: "https://soundcloud.com/iklasodi" },
     sc: "102656007" }
@@ -643,7 +685,7 @@ window.RESIDENTS = [
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const dm = s => `${pad(D(s).getDate())}.${pad(D(s).getMonth() + 1)}`;
   const full = s => `${dm(s)}.${D(s).getFullYear()}`;
-  const wd = s => D(s).toLocaleDateString('de-DE', { weekday: 'long' });
+  const wd = s => D(s).toLocaleDateString('en-GB', { weekday: 'long' });
   const RES = window.RESIDENTS || [];
   const norm = x => String(x).toUpperCase().replace(/Ø/g, 'O');
   const isRes = n => RES.some(r => new RegExp('(^|\\s)' + norm(r.name) + '($|\\s)').test(norm(n)));
@@ -666,31 +708,31 @@ window.RESIDENTS = [
   const nx = up[0];
   $('#heroNext').innerHTML = nx
     ? `<span class="dot"></span><b>${full(nx.date)}</b><span>${esc(nx.title)}</span><i>${esc(nx.venue)}</i>`
-    : `<span class="dot"></span><b>Neue Termine folgen</b>`;
+    : `<span class="dot"></span><b>New dates coming soon</b>`;
   $('#nextEvent').innerHTML = nx ? `
     <div class="event rv">
       <p class="ev-date">${dm(nx.date)}<small>${wd(nx.date)}</small></p>
       <div>
         <h2 class="ev-title">${esc(nx.title)}</h2>
         <p class="ev-place">${esc(nx.venue)}, ${esc(nx.city)}</p>
-        <p class="ev-meta"><span>Einlass ${esc(nx.doors)}${nx.end ? ' – ' + esc(nx.end) : ''}</span>${nx.genre ? `<span>${esc(nx.genre)}</span>` : ''}<span>${esc(nx.age)}</span></p>
+        <p class="ev-meta"><span>Doors ${esc(nx.doors)}${nx.end ? ' – ' + esc(nx.end) : ''}</span>${nx.genre ? `<span>${esc(nx.genre)}</span>` : ''}<span>${esc(nx.age)}</span></p>
         <p class="ev-lu">${nx.lineup.map(b2b).join('<br>')}</p>
         <div class="ev-act">
           ${nx.tickets ? `<a class="btn" href="${esc(nx.tickets)}" target="_blank" rel="noopener">Tickets</a>` : ''}
-          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nx.address)}" target="_blank" rel="noopener">Anfahrt</a>
+          <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nx.address)}" target="_blank" rel="noopener">Directions</a>
         </div>
       </div>
-    </div>` : `<p class="empty">Neue Termine sind in Planung.</p>`;
+    </div>` : `<p class="empty">New dates coming soon.</p>`;
 
   const R = window.ARTIST_RIDER;
   const rows = l => `<dl class="spec">${l.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
-  $('#rider').innerHTML = `<div><h3>Technik</h3>${rows(R.tech)}</div><div><h3>Hospitality</h3>${rows(R.hospitality)}</div><p class="rider-note">Standard für alle Mutabor-Artists. Den verbindlichen Rider gibt es mit der Booking-Bestätigung.</p>`;
+  $('#rider').innerHTML = `<div><h3>Tech</h3>${rows(R.tech)}</div><div><h3>Hospitality</h3>${rows(R.hospitality)}</div><p class="rider-note">Standard for all Mutabør artists. The binding rider comes with the booking confirmation.</p>`;
 
   /* Artists */
   const roster = $('#roster');
   roster.innerHTML = RES.map((a, i) => `
-    <li class="card rv" tabindex="0" role="button" data-i="${i}" aria-label="${esc(a.name)}: Profil öffnen">
-      <div class="ph"><img src="img/residents/${a.id}.webp" alt="${esc(a.name)}" loading="lazy"></div>
+    <li class="card rv" tabindex="0" role="button" data-i="${i}" aria-label="${esc(a.name)}: open profile">
+      <div class="ph"><img src="img/residents/${a.id}.webp" alt="${esc(a.name)}" loading="lazy">${a.links.Instagram ? `<a class="c-ig" href="${esc(a.links.Instagram)}" target="_blank" rel="noopener" aria-label="${esc(a.name)} on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="f" cx="17.5" cy="6.5" r="1.1"/></svg></a>` : ''}</div>
       <h3>${esc(a.name)}</h3><p>${a.tags.map(esc).join(' · ')}</p>
     </li>`).join('');
   $('#artist').insertAdjacentHTML('beforeend', RES.map(a => `<option>${esc(a.name)}</option>`).join(''));
@@ -704,9 +746,10 @@ window.RESIDENTS = [
     $('#pBio').textContent = a.bio;
     $('#pHl').innerHTML = a.highlights.map(h => `<li>${esc(h)}</li>`).join('');
     $('#pLinks').innerHTML = Object.entries(a.links).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join('');
-    $('#pSc').innerHTML = a.sc ? `<span>SoundCloud-Player lädt erst nach Klick.</span><button id="scLoad">Player laden</button>` : '';
+    $('#pSc').innerHTML = a.sc ? `<span>The SoundCloud player only loads after you click.</span><button id="scLoad">Load player</button>` : '';
     const sl = $('#scLoad');
     if (sl) sl.addEventListener('click', () => { $('#pSc').innerHTML = `<iframe title="SoundCloud ${esc(a.name)}" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent('https://api.soundcloud.com/users/' + a.sc)}&color=%23afd9d7&auto_play=false&hide_related=true&show_comments=false&show_reposts=false&visual=true"></iframe>`; });
+    const ig = $('#pInsta'); ig.hidden = !a.links.Instagram; if (a.links.Instagram) ig.href = a.links.Instagram;
     $('#pBook').onclick = e => { e.preventDefault(); closeA(); $('#type').value = 'booking'; $('#artist').value = a.name; syncType(); setTimeout(() => document.getElementById('kontakt').scrollIntoView({ behavior: 'smooth' }), 50); };
     $('.p-body').scrollTop = 0; $('.modal-in').scrollTop = 0;
     if (panel.hidden) {
@@ -721,8 +764,8 @@ window.RESIDENTS = [
     setTimeout(() => { panel.hidden = true; $('#pSc').innerHTML = ''; }, 300);
     history.replaceState(null, '', '#artists'); if (lastF) lastF.focus();
   }
-  roster.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) openA(+c.dataset.i); });
-  roster.addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openA(+c.dataset.i); } });
+  roster.addEventListener('click', e => { if (e.target.closest('.c-ig')) return; const c = e.target.closest('.card'); if (c) openA(+c.dataset.i); });
+  roster.addEventListener('keydown', e => { if (e.target.closest('.c-ig')) return; const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openA(+c.dataset.i); } });
   $$('[data-close]', panel).forEach(b => b.addEventListener('click', closeA));
   $('#pPrev').addEventListener('click', () => openA(cur - 1));
   $('#pNext').addEventListener('click', () => openA(cur + 1));
@@ -730,24 +773,52 @@ window.RESIDENTS = [
   if (deep) { const i = RES.findIndex(a => a.id === deep[1]); if (i > -1) setTimeout(() => openA(i, false), 200); }
 
   /* Archiv */
-  const CAT = { festival: 'Festivals', warehouse: 'Warehouse', klubnacht: 'Klubnacht', heizhaus: 'Heizhaus', auswaerts: 'Auswärts' };
+  const CAT = { festival: 'Festivals', warehouse: 'Warehouse', klubnacht: 'Club nights', heizhaus: 'Heizhaus', auswaerts: 'On tour' };
   const past = (window.ARCHIVE || []).filter(e => D(e.date) < today).sort((a, b) => D(b.date) - D(a.date));
-  $('#archive').innerHTML = past.map(e => {
-    const has = e.lineup.length || e.note;
-    return `<li class="row ${e.cat}${has ? ' has' : ''}" data-cat="${e.cat}"${has ? ' tabindex="0" aria-expanded="false"' : ''}>
-      <span class="d">${full(e.date)}</span>
-      <span class="t">${esc(e.title)}</span>
-      <span class="v">${esc(e.venue)}, ${esc(e.city)}</span>
-      <span class="tg" aria-hidden="true">${has ? '+' : ''}</span>
-      ${has ? `<p class="more">${e.note ? esc(e.note) + (e.lineup.length ? ' — ' : '') : ''}${e.lineup.map(n => isRes(n) ? `<b>${b2b(n)}</b>` : b2b(n)).join(' · ')}</p>` : ''}
-    </li>`;
-  }).join('');
-  const toggleRow = r => { if (!r.classList.contains('has')) return; const o = r.classList.toggle('open'); r.setAttribute('aria-expanded', o); };
-  $('#archive').addEventListener('click', e => { const r = e.target.closest('.row'); if (r) toggleRow(r); });
-  $('#archive').addEventListener('keydown', e => { const r = e.target.closest('.row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleRow(r); } });
+  const igEmbed = url => url.replace(/[?#].*$/, '').replace(/\/?$/, '/') + 'embed/';
+  const media = e => {
+    const imgs = (e.images || []).slice(0, 3);
+    if (!imgs.length) return `<div class="media n3">${'<div class="ph-tile"><span class="mark"></span><span>Photo coming soon</span></div>'.repeat(3)}</div>`;
+    return `<div class="media n${imgs.length}">${imgs.map(s => `<img src="${esc(s)}" alt="${esc(e.title)}" loading="lazy">`).join('')}</div>`;
+  };
+  $('#archive').innerHTML = past.map(e => `
+    <li class="row ${e.cat}" data-cat="${e.cat}">
+      <button class="row-head" aria-expanded="false">
+        <span class="d">${full(e.date)}</span>
+        <span class="t">${esc(e.title)}</span>
+        <span class="v">${esc(e.venue)}, ${esc(e.city)}</span>
+        <span class="tg" aria-hidden="true">+</span>
+      </button>
+      <div class="detail">
+        <div class="media-wrap">${media(e)}</div>
+        <div class="info">
+          <dl class="facts">
+            <div><dt>Date</dt><dd>${wd(e.date)}, ${full(e.date)}${e.note && /^\d/.test(e.note) ? ' – ' + esc(e.note) : ''}</dd></div>
+            <div><dt>Venue</dt><dd>${esc(e.venue)}, ${esc(e.city)}</dd></div>
+            ${e.note && !/^\d/.test(e.note) ? `<div><dt>Info</dt><dd>${esc(e.note)}</dd></div>` : ''}
+            ${e.host === false ? '<div><dt>Role</dt><dd>Mutabør artists on the line-up</dd></div>' : ''}
+          </dl>
+          ${e.lineup.length ? `<p class="lu-k">Line-up</p><ul class="lu ${e.lineup.length > 8 ? 'cols' : ''}">${e.lineup.map(n => `<li${isRes(n) ? ' class="res"' : ''}>${b2b(n)}</li>`).join('')}</ul>` : '<p class="lu-k">Line-up</p><p class="lu-tba">Line-up coming soon</p>'}
+          <div class="acts">
+            ${e.post ? `<button class="btn ghost show-post" data-post="${esc(e.post)}">Show post here</button><a class="btn" href="${esc(e.post)}" target="_blank" rel="noopener">View post ↗</a>`
+                     : `<a class="btn ghost" href="https://www.instagram.com/mutabor.de/" target="_blank" rel="noopener">@mutabor.de on Instagram ↗</a>`}
+          </div>
+        </div>
+      </div>
+    </li>`).join('');
+  const toggleRow = r => { const o = r.classList.toggle('open'); $('.row-head', r).setAttribute('aria-expanded', o); };
+  $('#archive').addEventListener('click', e => {
+    const sp = e.target.closest('.show-post');
+    if (sp) {
+      const w = sp.closest('.row').querySelector('.media-wrap');
+      w.innerHTML = `<iframe class="ig-embed" src="${esc(igEmbed(sp.dataset.post))}" title="Instagram post" loading="lazy" allowtransparency="true"></iframe>`;
+      sp.remove(); return;
+    }
+    const h = e.target.closest('.row-head'); if (h) toggleRow(h.closest('.row'));
+  });
   const tabs = $('#archTabs');
   tabs.innerHTML = ['alle', ...Object.keys(CAT)].filter(c => c === 'alle' || past.some(e => e.cat === c))
-    .map((c, i) => `<button class="tab${i ? '' : ' on'}" data-c="${c}" aria-pressed="${!i}">${c === 'alle' ? 'Alle' : CAT[c]}</button>`).join('');
+    .map((c, i) => `<button class="tab${i ? '' : ' on'}" data-c="${c}" aria-pressed="${!i}">${c === 'alle' ? 'All' : CAT[c]}</button>`).join('');
   tabs.addEventListener('click', e => {
     const b = e.target.closest('.tab'); if (!b) return;
     $$('.tab', tabs).forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
@@ -766,12 +837,12 @@ window.RESIDENTS = [
     let ok = true;
     if (!v('name')) { f.name.classList.add('bad'); ok = false; }
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) { f.email.classList.add('bad'); ok = false; }
-    $('#err').textContent = ok ? '' : 'Bitte Name und gültige E-Mail angeben.';
+    $('#err').textContent = ok ? '' : 'Please enter your name and a valid email.';
     if (!ok) return;
     const type = f.type.options[f.type.selectedIndex].text;
     const art = !$('#artistField').hidden && v('artist') ? v('artist') : '';
     const subj = `${type}${art ? ': ' + art : ''}${v('date') ? ' · ' + full(v('date')) : ''}`;
-    const body = [`Anliegen: ${type}`, art ? `Artist: ${art}` : null, `Datum: ${v('date') ? full(v('date')) : 'offen'}`, `Ort / Location: ${v('venue') || '-'}`, '', v('msg'), '', '— ', v('name'), v('email')]
+    const body = [`Request: ${type}`, art ? `Artist: ${art}` : null, `Date: ${v('date') ? full(v('date')) : 'flexible'}`, `Location: ${v('venue') || '-'}`, '', v('msg'), '', '— ', v('name'), v('email')]
       .filter(l => l !== null).join('\n').replace(/\n{3,}/g, '\n\n');
     location.href = `mailto:${TO[f.type.value]}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}`;
   });
