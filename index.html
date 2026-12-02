@@ -344,6 +344,10 @@ h1,h2,h3,p{margin:0}
 .legal h2 small{display:block;font-size:.38em;font-weight:500;color:var(--mute);margin-top:8px;letter-spacing:0}
 html{overflow-x:clip}
 @media (max-width:420px){.card h3{font-size:14px}}
+.brand-sub{font-weight:500;letter-spacing:.14em;font-size:.68em;text-transform:uppercase;color:var(--mute);padding-left:12px;margin-left:2px;border-left:1px solid #ffffff26;line-height:1.4}
+@media (max-width:360px){.brand-sub{display:none}}
+.window-img img{object-position:76% 36%;filter:grayscale(.5) brightness(.72) contrast(1.05)}
+.window::after{background:radial-gradient(120% 85% at 50% 55%,#05060733,#050607cc)}
 </style>
 </head>
 <body>
@@ -359,15 +363,14 @@ html{overflow-x:clip}
 
 <!-- Fester Hintergrund (Ebene 0) -->
 <div class="stage" aria-hidden="true">
-  <!-- Hintergrund-Video: einfach die Datei in video/ tauschen (MP4, H.264, ohne Ton, ideal unter 3 MB).
+  <!-- Hintergrund-Video: zwei Dateien in video/ – mutabor-loop.mp4 (Desktop, 1280×720)
+       und mutabor-loop-mobile.mp4 (Handy hochkant, 480×720). Welche geladen wird, entscheidet app.js.
        poster = Standbild, solange das Video lädt oder wenn Bewegung reduziert ist. -->
-  <video class="stage-img" id="bgVideo" autoplay muted loop playsinline preload="auto" poster="img/video-poster.webp">
-    <source src="video/mutabor-loop.mp4" type="video/mp4">
-  </video>
+  <video class="stage-img" id="bgVideo" muted loop playsinline preload="none" poster="img/video-poster.webp"></video>
 </div>
 
 <header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="MUTABØR home"><span class="mark"></span>MUTABØR</a>
+  <a class="brand" href="#top" aria-label="MUTABØR Techno Group – home"><span class="mark"></span>MUTABØR<span class="brand-sub">Techno Group</span></a>
   <nav class="links" aria-label="Main navigation">
     <a href="#next">Events</a>
     <a href="#artists">Artists</a>
@@ -431,7 +434,7 @@ html{overflow-x:clip}
 
 <!-- FENSTER: Hintergrund scheint durch -->
 <section class="window" aria-label="House rules">
-  <div class="window-img"><img src="img/druckerei-29.webp" alt="" loading="lazy"></div>
+  <div class="window-img"><img src="img/window-logo.webp" alt="" loading="lazy"></div>
   <div class="wrap window-in">
     <h2>No room for hate.<br><span>Only for bass.</span></h2>
     <p class="rules">No discrimination · Respect boundaries · 18+ with valid ID · Look out for each other</p>
@@ -865,8 +868,12 @@ window.RESIDENTS = [
   /* Hintergrund-Video: bei reduzierter Bewegung oder Datensparmodus nur das Standbild zeigen */
   const vid = $('#bgVideo');
   const saveData = navigator.connection && navigator.connection.saveData;
-  if (vid && (reduce || saveData)) { vid.removeAttribute('autoplay'); vid.pause(); vid.preload = 'none'; }
-  else if (vid) { vid.play().catch(() => {}); }
+  if (vid && !reduce && !saveData) {
+    /* hochkant (Handy) → schmale Datei, sonst die 720p-Version */
+    vid.src = matchMedia('(max-aspect-ratio: 4/5)').matches ? 'video/mutabor-loop-mobile.mp4' : 'video/mutabor-loop.mp4';
+    vid.preload = 'auto';
+    vid.play().catch(() => {});
+  }
   if (!reduce) {
     const stageImg = $('.stage-img'), heroIn = $('#heroIn'), chip = $('#heroNext');
     const win = $('.window'), winImg = $('.window-img');
