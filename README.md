@@ -4,11 +4,15 @@ Testversion: https://kfzsteuer.github.io/mutabor/
 
 ## Bearbeiten
 
-Fast alles steckt in `index.html`. Öffne sie in VS Code:
+Fast alles steckt in `index.html`. Öffne sie in VS Code. Die Datei hat vier Teile:
 
-- **Texte** stehen direkt im HTML.
-- **Events, Archiv und Artists** findest du im ersten `<script>`, als `NEXT`, `ARCHIVE` und `RESIDENTS`.
-- **Farben und Design** stehen oben im `<style>`.
+1. **`<style>`** ganz oben ist das Aussehen: Farben, Schrift, Abstände.
+2. **Der HTML-Teil** in der Mitte sind die Texte, die man auf der Seite liest.
+3. **Das erste `<script>`** sind die Inhalte. Hier trägst du Sachen ein:
+   - `NEXT`: das nächste Event
+   - `ARCHIVE`: vergangene Events mit Line-up, Fotos und Instagram-Link
+   - `RESIDENTS`: die Artists mit Foto, Text und Links
+4. **Das zweite `<script>`** ganz unten sorgt dafür, dass alles funktioniert, also Archiv, Filter, Formular und Animationen. Das musst du normalerweise nicht anfassen.
 
 ## Dateien
 
@@ -16,10 +20,6 @@ Fast alles steckt in `index.html`. Öffne sie in VS Code:
 - `video/` – Hintergrundvideos
 - `fonts/` – Schrift (Syne)
 - `logo.png` – Logo
-
-## Online stellen
-
-Änderungen auf GitHub hochladen. Nach etwa einer Minute ist die Seite aktuell.
 
 ## Vor dem richtigen Start
 
