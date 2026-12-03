@@ -429,6 +429,16 @@ html{overflow-x:clip}
   .ab-logo{max-height:none;aspect-ratio:auto;justify-self:start}
   .ab-logo span{width:132px}
 }
+.ev-side{display:flex;flex-direction:column;gap:28px}
+.ev-flyer{display:block;width:clamp(180px,17vw,250px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-card);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.ev-flyer img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-flyer:hover{transform:translateY(-3px);box-shadow:0 1px 0 #ffffff14 inset,0 30px 60px -28px #000,0 0 0 1px #afd9d733}
+@media (max-width:780px){
+  .ev-side{display:contents}
+  .event>.ev-side>.ev-date{order:1}
+  .event>div:not(.ev-side){order:2}
+  .ev-flyer{order:3;width:100%;max-width:340px;margin-top:4px}
+}
 </style>
 </head>
 <body>
@@ -664,6 +674,7 @@ window.NEXT = [
     lineup: ["KNTRLVRLST", "Tatti", "N8schicht b2b Jatra", "DJ Peeltrance b2b Alisa Stovik", "Alive b2b Lenora"],
     tickets: "https://ra.co/events/2586212", ticketLabel: "Tickets",
     partner: "Kalif Storch",
+    flyer: "img/flyer-silvester-2026.webp", post: "https://www.instagram.com/p/DgIcVw9go0s/",
     notes: ["Kalif Storch’s awareness concept applies – talk to the team if anything feels wrong."]
   }
 ];
@@ -830,7 +841,10 @@ window.RESIDENTS = [
     : `<span class="dot"></span><b>New dates coming soon</b>`;
   $('#nextEvent').innerHTML = nx ? `
     <div class="event rv">
-      <p class="ev-date">${dm(nx.date)}<small>${wd(nx.date)}</small></p>
+      <div class="ev-side">
+        <p class="ev-date">${dm(nx.date)}<small>${wd(nx.date)}</small></p>
+        ${nx.flyer ? `<a class="ev-flyer" href="${esc(nx.post || nx.flyer)}" target="_blank" rel="noopener" aria-label="Event flyer on Instagram"><img src="${esc(nx.flyer)}" alt="Flyer: ${esc(nx.title)}" loading="lazy"></a>` : ''}
+      </div>
       <div>
         <h2 class="ev-title">${esc(nx.title)}</h2>
         <p class="ev-place">${esc(nx.venue)}, ${esc(nx.city)}</p>
