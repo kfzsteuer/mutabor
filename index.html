@@ -423,6 +423,12 @@ html{overflow-x:clip}
   .svc-card{min-height:280px}
 }
 .ab-photo .ph-slot{outline-offset:-30px}
+.ab-logo{display:flex;align-items:center;justify-content:center;aspect-ratio:1/1;max-height:320px;justify-self:center;width:100%}
+.ab-logo span{display:block;width:min(100%,300px);aspect-ratio:1/1;background:linear-gradient(160deg,#eef3f2 0%,#9aa6a5 55%,#5d6867 100%);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat;filter:drop-shadow(0 18px 30px #000000b3);will-change:transform}
+@media (max-width:780px){
+  .ab-logo{max-height:none;aspect-ratio:auto;justify-self:start}
+  .ab-logo span{width:132px}
+}
 </style>
 </head>
 <body>
@@ -489,11 +495,8 @@ html{overflow-x:clip}
           <p class="label">About</p>
           <p class="statement" id="statement">We throw <em>techno nights</em>, represent <em>artists and the scene</em>, and produce <em>entire stages</em> – from club floors to festivals.</p>
         </div>
-        <!-- FOTO rechts (quer 5:4): Platzhalter ersetzen durch
-             <img src="img/about.webp" alt="Mutabor Stage" loading="lazy"> -->
-        <figure class="ab-photo" id="abPhoto">
-          <div class="ph-slot"><span class="mark"></span><span>Photo</span></div>
-        </figure>
+        <!-- Mutabor-Logo rechts neben dem Text (Datei: logo.png) -->
+        <div class="ab-logo" id="abLogo" aria-hidden="true"><span></span></div>
       </div>
 
       <!-- KARTEN: Platzhalter (.ph-slot) jeweils ersetzen durch <img src="img/…" alt="" loading="lazy"> -->
@@ -1073,11 +1076,11 @@ window.RESIDENTS = [
   };
   addEventListener('scroll', () => requestAnimationFrame(litWords), { passive: true });
   litWords();
-  const abPhoto = $('#abPhoto');
-  if (abPhoto && !reduce) addEventListener('scroll', () => requestAnimationFrame(() => {
-    const r = abPhoto.getBoundingClientRect(), h = innerHeight;
+  const abLogo = $('#abLogo');
+  if (abLogo && !reduce) addEventListener('scroll', () => requestAnimationFrame(() => {
+    const r = abLogo.getBoundingClientRect(), h = innerHeight;
     if (r.bottom < 0 || r.top > h) return;
-    const inner = abPhoto.firstElementChild; if (inner) inner.style.transform = `translate3d(0,${(r.top + r.height / 2 - h / 2) * -0.07}px,0) scale(1.12)`;
+    abLogo.firstElementChild.style.transform = `translate3d(0,${(r.top + r.height / 2 - h / 2) * -0.06}px,0)`;
   }), { passive: true });
   const svc = $('#svc');
   if (svc) {
