@@ -1,22 +1,27 @@
-# MUTABOR – Website (Testversion)
+# MUTABOR – Website
 
-**Live-Test:** https://kfzsteuer.github.io/mutabor/
+Testversion: https://kfzsteuer.github.io/mutabor/
 
-Alles steckt in **einer Datei: `index.html`** – in VS Code öffnen und bearbeiten:
+## Bearbeiten
 
-1. `<style>` oben – Design. Farben, Rundungen und Schatten in `:root` (Akzent `--ice` = Cyan aus dem Mutabor-Logo).
-2. HTML in der Mitte – Seite & Texte (Hero, Über uns, Leistungen, Kontakt, Impressum, Datenschutz).
-3. Erstes `<script>` – **Inhalte**: `NEXT` (nächste Events), `ARCHIVE`, `RESIDENTS`.
-4. Zweites `<script>` – Logik (Parallax-Tiefe, Profile, Archiv, Formular), normalerweise nicht anfassen.
+Fast alles steckt in `index.html`. Öffne sie in VS Code:
 
-Schrift (lokal in `fonts/`): **Syne** für alles – MUTABOR, Spruch, Überschriften, Labels und Fließtext. Slogan im Hero: „welcome to the afterlife.“
+- **Texte** stehen direkt im HTML.
+- **Events, Archiv und Artists** findest du im ersten `<script>`, als `NEXT`, `ARCHIVE` und `RESIDENTS`.
+- **Farben und Design** stehen oben im `<style>`.
 
-Hintergrund-Video: 37-Sekunden-Zusammenschnitt aus Unreal (Halle) und Hive Sleepless Stage, ohne Ton – zwei Dateien: `video/mutabor-loop.mp4` (Desktop, 1280×720, ca. 12 MB) und `video/mutabor-loop-mobile.mp4` (Handy hochkant, 480×720, ca. 5 MB). Welche geladen wird, entscheidet das Script unten in `index.html` (Suche nach `mutabor-loop`). Standbild: `img/video-poster.webp`. Video hinter „Respect the floor“: `video/house.mp4` und `video/house-mobile.mp4` (Standbild `img/house-poster.webp`), lädt erst beim Hinscrollen.
+## Dateien
 
-Bilder: `img/` (Hintergründe) und `img/residents/` (Artists). Schriften: `fonts/`. Logo: `logo.png`.
+- `img/` – Bilder, Artist-Fotos liegen in `img/residents/`, Archiv-Fotos in `img/archive/`
+- `video/` – Hintergrundvideos
+- `fonts/` – Schrift (Syne)
+- `logo.png` – Logo
 
-Lokal ansehen: in VS Code die Erweiterung „Live Server“ installieren → Rechtsklick auf `index.html` → „Open with Live Server“.
+## Online stellen
 
-Änderung online stellen: Datei auf GitHub ändern bzw. pushen – nach ca. 1 Minute ist sie unter dem Link oben aktuell.
+Änderungen auf GitHub hochladen. Nach etwa einer Minute ist die Seite aktuell.
 
-**Vor dem echten Livegang:** in `index.html` die Zeile `<meta name="robots" content="noindex, nofollow">` löschen, Hoster im Datenschutz eintragen.
+## Vor dem richtigen Start
+
+- In `index.html` die Zeile `<meta name="robots" content="noindex, nofollow">` löschen, damit Google die Seite findet.
+- Im Datenschutz den Hoster eintragen.
